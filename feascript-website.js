@@ -347,8 +347,8 @@
       const style = getComputedStyle(plotDiv);
       const room = plotDiv.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       // Fixed margins: the colour bar sits in the right one, so its tick labels (60 or 240, two ticks or five) never
-      // change the size of the plot. 92 px fits three-digit labels and the title
-      const margin = { l: 34, r: 92, t: 10, b: 30, autoexpand: false };
+      // change the size of the plot. 104 px fits three-digit labels and the title
+      const margin = { l: 40, r: 104, t: 10, b: 34, autoexpand: false };
       const sides = margin.l + margin.r;
       const width = Math.round(Math.min(room, 340 / aspect + sides));
       const xMid = (xRange[0] + xRange[1]) / 2;
@@ -361,7 +361,7 @@
         x,
         y,
         showarrow: false,
-        font: { size: 9, color: css.getPropertyValue("--ink-strong").trim() },
+        font: { size: width < 480 ? 10 : 11, color: css.getPropertyValue("--ink-strong").trim() },
         bgcolor: css.getPropertyValue("--bg").trim(),
         borderpad: 1,
         opacity: 0.6,
@@ -394,14 +394,15 @@
         ],
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
-        font: { family: "Roboto, sans-serif", size: 11, color: ink },
+        font: { family: "Roboto, sans-serif", size: 13, color: ink },
+        hoverlabel: { font: { family: "Roboto, sans-serif", size: 13 } },
         xaxis: axis(solution.layout.xaxis, xRange),
         yaxis: axis(solution.layout.yaxis, yRange),
       };
       const traces = [
         {
           ...(moving ? coarseField(solution.field) : solution.field),
-          colorbar: { ...solution.field.colorbar, title: { text: "T (°C)", side: "right" }, thickness: 12 },
+          colorbar: { ...solution.field.colorbar, title: { text: "T (°C)", side: "right" }, thickness: 14 },
         },
       ];
       if (showMesh && meshLines) {

@@ -1688,8 +1688,8 @@ h2 .accent {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.75rem;
-  font-size: 0.8125rem;
-  line-height: 1.2;
+  font-size: 0.875rem;
+  line-height: 1.25;
   color: var(--muted);
 }
 
@@ -1717,7 +1717,7 @@ h2 .accent {
 .qs-caption {
   padding: 0.6rem 1rem;
   border-top: 1px solid var(--line);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--faint);
 }
 

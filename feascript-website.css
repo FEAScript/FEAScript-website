@@ -1419,66 +1419,165 @@ h2 .accent {
   white-space: pre;
 }
 
-/* The example solved live beside its code: under it on small screens */
+/* The example: a short text, and a window with tabs for the live result and its code for the browser and Node.js.
+   Stacked on phones and tablets; side by side, the window on the right, from 1024 px */
 .qs-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: 1.75rem;
+  align-items: center;
 }
 
-/* Side by side, the code takes the height of the result and scrolls inside it */
 @media (min-width: 1024px) {
   .qs-layout {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-
-  .qs-layout .code-block {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .qs-layout .code-block pre {
-    flex: 1 1 0;
-    height: 0;
-    max-height: none;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3rem;
   }
 }
 
-.qs-live {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  container-type: inline-size;
+.qs-intro {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
 }
 
-/* A wide panel (under the code on tablets) puts the sliders beside the plot */
-@container (min-width: 640px) {
-  .qs-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 17rem;
-  }
-
-  .qs-body .qs-controls {
-    align-content: center;
-    border-top: none;
-    border-left: 1px solid var(--line);
-  }
+.qs-kicker {
+  color: var(--faint);
 }
 
-.qs-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 2.6rem;
-  padding: 0.5rem 0.75rem;
-  border-bottom: 1px solid var(--line);
+.qs-intro h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: 1.15;
+  color: var(--ink-strong);
+}
+
+.qs-intro .desc {
   color: var(--muted);
 }
 
+/* The window follows the page theme; only its code is dark, as all code on the site is */
+.qs-window {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+
+.qs-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-sunken);
+}
+
+.qs-tablist {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.qs-tab {
+  flex: none;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.qs-tab:hover {
+  color: var(--ink-strong);
+}
+
+.qs-tab[aria-selected="true"] {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--ink-strong);
+}
+
+.qs-tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.qs-status {
+  margin: 0 0.4rem 0 auto;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+/* Every panel sits in the same cell, so the window keeps its height when the tab changes: the live result sets it,
+   and the code scrolls inside it */
+.qs-panels {
+  display: grid;
+}
+
+.qs-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.qs-panel[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.qs-panel .code-block {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: none;
+}
+
+.qs-panel .code-block pre {
+  flex: 1 1 0;
+  height: 0;
+  min-height: 16rem;
+  max-height: none;
+}
+
+.qs-live {
+  container-type: inline-size;
+}
+
+/* The plot fills the stage; the tools sit in a corner and the sliders float over its foot */
+.qs-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background:
+    linear-gradient(var(--paper) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--paper) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+
+.qs-tools {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+
 .qs-toggle {
-  margin-left: auto;
   padding: 0.2rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -1530,10 +1629,17 @@ h2 .accent {
 }
 
 .qs-plot {
+  flex: 1;
   display: flex;
+  align-items: center;
   justify-content: center;
   min-height: 12rem;
-  padding: 0.75rem 0.5rem 0.25rem;
+  padding: 3rem 0.5rem 0.5rem;
+}
+
+/* Centre the plot when it is narrower than the stage */
+.qs-plot .plotly .svg-container {
+  margin: 0 auto;
 }
 
 /* No Plotly toolbar: the plot is a preview, CodePen is the place to work with it */
@@ -1551,8 +1657,25 @@ h2 .accent {
 .qs-controls {
   display: grid;
   gap: 0.85rem;
-  padding: 1rem 1.25rem;
-  border-top: 1px solid var(--line);
+  margin: 0 0.6rem 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* Wide enough: the three sliders side by side, in one bar */
+@container (min-width: 560px) {
+  .qs-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0 0.75rem 0.75rem;
+  }
+
+  /* Names on two lines keep the three sliders level */
+  .qs-name {
+    min-height: 2.4em;
+  }
 }
 
 .qs-control {
@@ -1563,9 +1686,16 @@ h2 .accent {
 .qs-name {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  align-items: baseline;
+  gap: 0.75rem;
   font-size: 0.8125rem;
+  line-height: 1.2;
   color: var(--muted);
+}
+
+.qs-name abbr {
+  text-decoration: underline dotted;
+  cursor: help;
 }
 
 .qs-name output {
@@ -1573,11 +1703,6 @@ h2 .accent {
   white-space: nowrap;
   font-family: var(--font-mono);
   color: var(--ink-strong);
-}
-
-.qs-hint {
-  font-size: 0.75rem;
-  color: var(--faint);
 }
 
 .qs-control input[type="range"] {
@@ -1589,10 +1714,10 @@ h2 .accent {
   opacity: 0.4;
 }
 
-.qs-status {
-  min-height: 2.3rem;
-  padding: 0.6rem 1.25rem;
+.qs-caption {
+  padding: 0.6rem 1rem;
   border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
   color: var(--faint);
 }
 

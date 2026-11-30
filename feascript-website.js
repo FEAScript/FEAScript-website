@@ -159,6 +159,7 @@
   // Copy the quick-start code
   const copyButton = document.getElementById("copy-qs-btn");
   const codeBlock = document.getElementById("quickstart-code");
+  const nodeBlock = document.getElementById("node-code");
 
   // Syntax highlighting (HTML + JavaScript) for the quick-start and tutorial code blocks;
   // copying still uses the plain text
@@ -191,6 +192,30 @@
     block.innerHTML = out + esc(source.slice(last));
   };
   if (codeBlock) highlight(codeBlock);
+  if (nodeBlock) highlight(nodeBlock);
+
+  // The tabs of the quick-start window: arrow keys move between them, as in any tab list
+  const tabs = [...document.querySelectorAll(".qs-tab")];
+  const selectTab = (tab, focus) => {
+    tabs.forEach((other) => {
+      const selected = other === tab;
+      other.setAttribute("aria-selected", String(selected));
+      other.tabIndex = selected ? 0 : -1;
+      document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (step) selectTab(tabs[(i + step + tabs.length) % tabs.length], true);
+      else if (event.key === "Home") selectTab(tabs[0], true);
+      else if (event.key === "End") selectTab(tabs[tabs.length - 1], true);
+      else return;
+      event.preventDefault();
+    });
+  });
   document.querySelectorAll(".doc pre.prettyprint").forEach(highlight);
 
   /* ─────────────────────────────────────────────────────────────
@@ -198,7 +223,7 @@
      ───────────────────────────────────────────────────────────── */
 
   // Solve the quick-start example in the page, and keep its code in step with the sliders
-  const live = document.getElementById("qs-live");
+  const live = document.getElementById("qs-panel-live");
   if (live && codeBlock) {
     const plotDiv = document.getElementById("qs-plot");
     const status = document.getElementById("qs-status");
@@ -299,7 +324,7 @@
       }
     };
 
-    const meshColor = () => getComputedStyle(root).getPropertyValue("--ink-strong").trim();
+    const meshColor = () => getComputedStyle(live).getPropertyValue("--ink-strong").trim();
 
     const showValues = ({ temp, hk, ext }) => {
       outputs.temp.textContent = `${temp} °C`;
@@ -311,21 +336,21 @@
     // the mesh on top when it is shown
     const render = () => {
       if (!solution) return;
-      const css = getComputedStyle(root);
+      const css = getComputedStyle(live);
       const ink = css.getPropertyValue("--muted").trim();
       const line = css.getPropertyValue("--line").trim();
       const { nodesXCoordinates: xs, nodesYCoordinates: ys } = solution.nodes;
       const xRange = [Math.min(...xs), Math.max(...xs)];
       const yRange = [Math.min(...ys), Math.max(...ys)];
       const aspect = (yRange[1] - yRange[0]) / (xRange[1] - xRange[0]);
-      // Keep the plot no taller than about 22rem, so the sliders stay in view
+      // Keep the plot no taller than about 24rem, so the sliders stay in view
       const style = getComputedStyle(plotDiv);
       const room = plotDiv.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       // Fixed margins: the colour bar sits in the right one, so its tick labels (60 or 240, two ticks or five) never
       // change the size of the plot. 92 px fits three-digit labels and the title
       const margin = { l: 34, r: 92, t: 10, b: 30, autoexpand: false };
       const sides = margin.l + margin.r;
-      const width = Math.round(Math.min(room, 300 / aspect + sides));
+      const width = Math.round(Math.min(room, 340 / aspect + sides));
       const xMid = (xRange[0] + xRange[1]) / 2;
       const yMid = (yRange[0] + yRange[1]) / 2;
       // Name the boundary condition on each side, with the values the sliders set
@@ -529,7 +554,10 @@
     });
   }
 
-  if (copyButton && codeBlock) copyOnClick(copyButton, () => codeBlock.innerText.trim());
+  // textContent, not innerText: the code of a tab that is not shown is not rendered
+  if (copyButton && codeBlock) copyOnClick(copyButton, () => codeBlock.textContent.trim());
+  const copyNode = document.getElementById("copy-node-btn");
+  if (copyNode && nodeBlock) copyOnClick(copyNode, () => nodeBlock.textContent.trim());
 
   // Footer year
   const year = document.getElementById("currentYear");

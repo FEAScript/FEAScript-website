@@ -356,56 +356,115 @@
             </h2>
             <p class="prose" data-reveal>
               Call FEAScript from JavaScript in a web page, in a playground such as CodePen or Scribbler, or in
-              Node.js. The example below solves heat conduction in a 2D fin with a hole, live in this page: move
-              a slider and both the code and the result change. Save the code as an HTML file to run it
-              yourself.
+              Node.js. The example below runs live in this page.
             </p>
           </div>
 
           <div class="grid">
             <div class="cell quickstart" data-reveal>
               <div class="qs-layout">
-              <div class="code-block">
-                <div class="code-bar label">
-                  <span class="file">index.html</span>
-                  <div class="code-actions">
-                    <button class="code-btn" id="copy-qs-btn" type="button" title="Copy code">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                      </svg>
-                      <span>Copy</span>
-                    </button>
-                    <a
-                      class="code-btn code-btn-codepen"
-                      href="https://codepen.io/FEAScript/pen/ByzVveQ"
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                      </svg>
-                      Run on CodePen
-                    </a>
+              <div class="qs-intro">
+                <p class="qs-kicker label">Live example &middot; runs in your browser</p>
+                <h3>Change the model, <span class="accent">watch it solve.</span></h3>
+                <p class="desc">
+                  A 2D fin with a hole: fixed temperature on the bottom and right edges, convection on the top
+                  edge and around the hole, and symmetry on the left. Move a slider and FEAScript solves the model
+                  again, in a few milliseconds.
+                </p>
+                <p class="desc">
+                  The Browser tab holds the same model as one HTML file, with the values you set: save it and
+                  open it, or run it on CodePen. The Node.js tab runs it as a script, without the plot.
+                </p>
+              </div>
+
+              <!-- The window: the example solved live, and its code for the browser and for Node.js
+                   (tabs in feascript-website.js) -->
+              <div class="qs-window">
+                <div class="qs-tabs">
+                  <div class="qs-tablist" role="tablist" aria-label="Ways to run the example">
+                    <button class="qs-tab" role="tab" id="qs-tab-live" aria-controls="qs-panel-live" aria-selected="true" type="button">Live result</button>
+                    <button class="qs-tab" role="tab" id="qs-tab-browser" aria-controls="qs-panel-browser" aria-selected="false" tabindex="-1" type="button">Browser</button>
+                    <button class="qs-tab" role="tab" id="qs-tab-node" aria-controls="qs-panel-node" aria-selected="false" tabindex="-1" type="button">Node.js</button>
                   </div>
+                  <p class="qs-status label" id="qs-status" aria-live="polite"></p>
                 </div>
-                <pre id="quickstart-code">
+
+                <div class="qs-panels">
+                  <!-- The example of the Browser tab, solved live in this page (feascript-website.js) -->
+                  <figure class="qs-panel qs-live" id="qs-panel-live" role="tabpanel" aria-labelledby="qs-tab-live">
+                    <div class="qs-stage">
+                      <div class="qs-plot" id="qs-plot">
+                        <p class="qs-wait">The simulation runs when this part of the page comes into view.</p>
+                      </div>
+                      <div class="qs-tools">
+                        <span class="qs-dot" aria-hidden="true"></span>
+                        <button class="qs-toggle" id="qs-mesh" type="button" aria-pressed="false" disabled>Show mesh</button>
+                      </div>
+                      <div class="qs-controls">
+                        <label class="qs-control">
+                          <span class="qs-name">Temperature, bottom and right <output id="qs-temp-out">200 °C</output></span>
+                          <input type="range" id="qs-temp" min="50" max="400" step="10" value="200" disabled />
+                        </label>
+                        <label class="qs-control">
+                          <span class="qs-name"
+                            ><span
+                              ><abbr title="Heat transfer coefficient h (W/m²·K) over thermal conductivity k (W/m·K)">h/k</abbr>,
+                              top and hole</span
+                            >
+                            <output id="qs-hk-out">1 m⁻¹</output></span
+                          >
+                          <input type="range" id="qs-hk" min="0" max="8" step="1" value="3" disabled />
+                        </label>
+                        <label class="qs-control">
+                          <span class="qs-name">External temperature <output id="qs-ext-out">20 °C</output></span>
+                          <input type="range" id="qs-ext" min="-20" max="100" step="5" value="20" disabled />
+                        </label>
+                      </div>
+                    </div>
+                  </figure>
+
+                  <div class="qs-panel" id="qs-panel-browser" role="tabpanel" aria-labelledby="qs-tab-browser" hidden>
+                    <div class="code-block">
+                      <div class="code-bar label">
+                        <span class="file">index.html</span>
+                        <div class="code-actions">
+                          <button class="code-btn" id="copy-qs-btn" type="button" title="Copy code">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy</span>
+                          </button>
+                          <a
+                            class="code-btn code-btn-codepen"
+                            href="https://codepen.io/FEAScript/pen/ByzVveQ"
+                            target="_blank"
+                            rel="noopener"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Run on CodePen
+                          </a>
+                        </div>
+                      </div>
+                      <pre id="quickstart-code">
 &lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
@@ -450,44 +509,74 @@
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre
-                >
-              </div>
+                      >
+                    </div>
+                  </div>
 
-              <!-- The example above, solved live in this page (feascript-website.js) -->
-              <figure class="qs-live" id="qs-live">
-                <div class="qs-bar label">
-                  <span class="qs-dot" aria-hidden="true"></span>
-                  <span>Result, solved in your browser</span>
-                  <button class="qs-toggle" id="qs-mesh" type="button" aria-pressed="false" disabled>Show mesh</button>
+                  <div class="qs-panel" id="qs-panel-node" role="tabpanel" aria-labelledby="qs-tab-node" hidden>
+                    <div class="code-block">
+                      <div class="code-bar label">
+                        <span class="file">fin.mjs &middot; npm install feascript &middot; node fin.mjs</span>
+                        <div class="code-actions">
+                          <button class="code-btn" id="copy-node-btn" type="button" title="Copy code">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy</span>
+                          </button>
+                        </div>
+                      </div>
+                      <pre id="node-code">
+import { FEAScriptModel, importGmshMesh } from "feascript";
+
+// 1. Create the model and select the physics
+const model = new FEAScriptModel();
+model.setModelConfig("heatConduction", { solver: { method: "lusolve" } });
+
+// 2. Load the Gmsh mesh (in Node.js, any object with an async text() method replaces a File)
+const response = await fetch("https://feascript.com/tutorials/rect_with_hole_quad_quadratic.msh");
+const meshText = await response.text();
+const mesh = await importGmshMesh({ text: async () =&gt; meshText });
+model.setMesh(mesh);
+
+// 3. Apply the boundary conditions, keyed by the names of the Gmsh physical groups
+model.addBoundaryCondition("bottom", { type: "constantTemperature", temperature: 200 });  // Bottom
+model.addBoundaryCondition("left", { type: "symmetry" });                                 // Left
+model.addBoundaryCondition("top", { type: "convection", h: 1, ambientTemperature: 20 });  // Top
+model.addBoundaryCondition("right", { type: "constantTemperature", temperature: 200 });   // Right
+model.addBoundaryCondition("hole", { type: "convection", h: 1, ambientTemperature: 20 }); // Hole
+
+// 4. Solve
+const { solutionVector, nodesCoordinates } = model.solve();
+
+// 5. Print the results
+const temperatures = Array.from(solutionVector);
+console.log(`${nodesCoordinates.nodesXCoordinates.length} nodes`);
+console.log(`Temperature from ${Math.min(...temperatures).toFixed(1)} to ${Math.max(...temperatures).toFixed(1)} °C`);</pre
+                      >
+                    </div>
+                  </div>
                 </div>
-                <div class="qs-body">
-                <div class="qs-plot" id="qs-plot">
-                  <p class="qs-wait">The simulation runs when this part of the page comes into view.</p>
-                </div>
-                <div class="qs-controls">
-                  <label class="qs-control">
-                    <span class="qs-name">Temperature, bottom and right <output id="qs-temp-out">200 °C</output></span>
-                    <input type="range" id="qs-temp" min="50" max="400" step="10" value="200" disabled />
-                  </label>
-                  <label class="qs-control">
-                    <span class="qs-name">h/k, top and hole <output id="qs-hk-out">1 m⁻¹</output></span>
-                    <input type="range" id="qs-hk" min="0" max="8" step="1" value="3" disabled />
-                    <span class="qs-hint">Heat transfer coefficient h (W/m²·K) over thermal conductivity k (W/m·K)</span>
-                  </label>
-                  <label class="qs-control">
-                    <span class="qs-name">External temperature <output id="qs-ext-out">20 °C</output></span>
-                    <input type="range" id="qs-ext" min="-20" max="100" step="5" value="20" disabled />
-                  </label>
-                </div>
-                </div>
-                <figcaption class="qs-status label" id="qs-status" aria-live="polite"></figcaption>
-              </figure>
+                <p class="qs-caption">
+                  Running live in this page: 288 nodes on a quadratic quadrilateral mesh. Hover over the plot to
+                  read the temperature.
+                </p>
+              </div>
               </div>
             </div>
 
             <article id="ai-assistants" class="cell cell-pad callout" data-reveal>
               <p class="callout-tag label">AI-ready</p>
-              <h3>Or describe it to your <span class="accent">AI assistant.</span></h3>
+              <h3>Describe the problem, <span class="accent">your AI assistant writes the code.</span></h3>
               <p class="desc prose">
                 FEAScript needs no installation, so an AI assistant can write a complete simulation that runs
                 in your browser: just describe the problem. Give ChatGPT, Claude, Copilot or any other

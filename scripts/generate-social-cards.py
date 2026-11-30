@@ -26,8 +26,8 @@ CHROMIUM = os.environ.get("CHROMIUM_PATH", "chromium")
 PAGES = {
     "home": ("index.html", "javascript finite element library", "tutorials/heat-conduction-2d-fin-results.png",
              "A JavaScript finite element library, for the web."),
-    "studio": ("studio.html", "feascript studio", "assets/feascript-studio-app.png",
-               "Simulation apps, built in the browser."),
+    "studio": ("studio.html", "feascript studio", "assets/feascript-studio-results.png",
+               "Finite element analysis, built in the browser."),
     "tutorials": ("tutorials/index.html", "tutorials", "tutorials/solidification-front-2d-results.png",
                   "Learn by running, with step-by-step tutorials."),
     "work-with-feascript": ("work-with-feascript.html", "work with feascript", "assets/feascript-studio-app.png",

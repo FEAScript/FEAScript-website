@@ -319,20 +319,19 @@
 &lt;/body&gt;</pre
             >
             <p>
-              In the boundary condition definition, the numbers at the left side (from <code>"0"</code> to
-              <code>"3"</code>) indicate the boundaries of the geometry (the mesh generator of FEAScript has
-              assigned numbers to the boundaries, starting from the bottom boundary and proceeding clockwise).
-              The <code>"constantTemperature"</code> condition sets a constant temperature value. The
-              <code>"symmetry"</code> boundary condition represents a zero-flux type. Finally, the
-              <code>"convection"</code> condition describes a convective heat transfer scenario. In addition,
-              the second argument of the <code>"constantTemperature"</code> boundary condition corresponds to the
-              constant temperature value. For a <code>"convection"</code> boundary condition, the second
-              argument represents the \({\frac{h}{k}}\) value, and the third argument indicates the external
+              In the boundary condition definition, the first argument names the boundary of the geometry:
+              <code>"bottom"</code>, <code>"right"</code>, <code>"top"</code> or <code>"left"</code> for a
+              rectangle.
+              The second argument gives the type of the condition and its values. The
+              <code>"constantTemperature"</code> condition sets a constant temperature, given by
+              <code>temperature</code>. The <code>"symmetry"</code> condition represents a zero-flux type.
+              Finally, the <code>"convection"</code> condition describes a convective heat transfer scenario:
+              <code>h</code> is the \({\frac{h}{k}}\) value and <code>ambientTemperature</code> is the external
               temperature \(T_0\).
             </p>
 
             <p>
-              The mesh defined in step 2 has 8 × 4 quadratic elements. The figure also shows the boundary numbering used in the boundary conditions:
+              The mesh defined in step 2 has 8 × 4 quadratic elements. The figure also shows the boundary names used in the boundary conditions:
             </p>
 
             <div class="center-image">
@@ -343,7 +342,7 @@
                 width="580"
               />
               <p class="image-caption">
-                Mesh of the 2D fin: 8 × 4 quadratic quadrilaterals (17 × 9 nodes), generated internally by FEAScript, with the boundary numbering
+                Mesh of the 2D fin: 8 × 4 quadratic quadrilaterals (17 × 9 nodes), generated internally by FEAScript, with the boundary names
               </p>
             </div>
 

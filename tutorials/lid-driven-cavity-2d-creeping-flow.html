@@ -320,15 +320,15 @@
 &lt;/body&gt;</pre
             >
             <p>
-              In the boundary condition definition, the numbers at the left side (from <code>"0"</code> to
-              <code>"3"</code>) indicate the boundaries of the geometry (the mesh generator of FEAScript has
-              assigned numbers to the boundaries, starting from the bottom boundary and proceeding clockwise).
+              In the boundary condition definition, the first argument names the boundary of the geometry:
+              <code>"bottom"</code>, <code>"right"</code>, <code>"top"</code> or <code>"left"</code> for a
+              rectangle.
               The <code>"constantVelocity"</code> condition sets the velocity components \(u\) and \(v\) at
-              the boundary nodes (the second and third arguments respectively).
+              the boundary nodes, given by <code>u</code> and <code>v</code>.
             </p>
 
             <p>
-              The mesh defined in step 2 has 12 × 6 quadratic elements. The figure also shows the boundary numbering used in the boundary conditions:
+              The mesh defined in step 2 has 12 × 6 quadratic elements. The figure also shows the boundary names used in the boundary conditions:
             </p>
 
             <div class="center-image">
@@ -339,7 +339,7 @@
                 width="580"
               />
               <p class="image-caption">
-                Mesh of the cavity: 12 × 6 quadratic quadrilaterals (25 × 13 nodes), generated internally by FEAScript, with the boundary numbering
+                Mesh of the cavity: 12 × 6 quadratic quadrilaterals (25 × 13 nodes), generated internally by FEAScript, with the boundary names
               </p>
             </div>
 

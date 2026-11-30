@@ -623,8 +623,8 @@
             <h2 data-reveal>Checked against <span class="accent">known answers.</span></h2>
             <p data-reveal>
               FEAScript is checked in three ways: against values published for standard problems, against
-              exact solutions, and against other finite element software on the same meshes. Each result links to
-              the test or run that produced it, so you can check it and run it yourself.
+              exact solutions, and against other finite element software on the same meshes. The docs list every
+              case with the test that produces it, so you can check it and run it yourself.
             </p>
           </div>
 
@@ -647,11 +647,6 @@
                   <dd>0.24 %</dd>
                 </div>
               </dl>
-              <p class="verify-link prose">
-                <a href="https://github.com/FEAScript/FEAScript-core/tree/main/tests/verification/benchmark"
-                  >Benchmark tests</a
-                >
-              </p>
             </article>
 
             <article class="cell cell-pad" data-reveal>
@@ -663,12 +658,6 @@
                 <div><dt>Cantilever beam, tip load</dt><dd>exact</dd></div>
                 <div><dt>Heat conduction, varying conductivity</dt><dd>exact</dd></div>
               </dl>
-              <p class="verify-link prose">
-                <a href="https://github.com/FEAScript/FEAScript-core/tree/main/tests/verification"
-                  >Verification tests</a
-                >
-                · <a href="https://docs.feascript.com/verification/overview">All cases in the docs</a>
-              </p>
             </article>
 
             <article class="cell cell-pad" data-reveal>
@@ -689,14 +678,12 @@
                   <dd>4.0e-13</dd>
                 </div>
               </dl>
-              <p class="verify-link prose">
-                <a
-                  href="https://github.com/FEAScript/FEAScript-benchmark/tree/main/heatConduction2DFin/reports/amd-ryzen-5-9600x/0.4.0"
-                  >Benchmark results</a
-                >
-              </p>
             </article>
           </div>
+
+          <p class="verify-link verify-note prose">
+            <a href="https://docs.feascript.com/verification/overview">All verification cases in the docs</a>
+          </p>
 
           <p class="verify-note label text-faint">
             NAFEMS T4 and the Code_Aster cases are reproduced independently. FEAScript is not affiliated with
@@ -884,40 +871,6 @@
             <article class="cell cell-pad case-study showcase showcase-compact" data-reveal>
               <div class="case-study-main">
                 <div class="case-study-head">
-                  <a href="https://betterbuilding.io/" class="case-study-logo">
-                    <img src="assets/better-building-logo.png" alt="Better Building" />
-                  </a>
-                </div>
-                <h3>Heat Transfer Simulator</h3>
-                <p class="desc">
-                  Better Building's free Heat Transfer Simulator lets architects and engineers draw a building
-                  detail and compute U-values and ψ-values in the browser. For complex and curved geometries,
-                  higher-order elements, batch runs and custom web applications, its documentation recommends
-                  continuing in FEAScript.
-                </p>
-                <div class="case-study-actions">
-                  <a
-                    class="btn btn-solid btn-sm"
-                    href="https://docs.betterbuilding.io/user-guide/tools-and-plugins/heat-transfer-simulator#feascript-integration"
-                    >Read their FEAScript guide <span aria-hidden="true">&rarr;</span></a
-                  >
-                  <a class="btn btn-outline btn-sm" href="https://betterbuilding.io/">Visit Better Building</a>
-                </div>
-              </div>
-              <figure class="showcase-shot">
-                <img
-                  src="assets/better-building-heat-transfer-simulator.png"
-                  alt="Better Building's Heat Transfer Simulator: a wall corner drawn from material layers, with its temperature field and isotherms"
-                  width="1278"
-                  height="944"
-                  loading="lazy"
-                />
-                <figcaption class="label text-faint">Screenshot courtesy of Better Building.</figcaption>
-              </figure>
-            </article>
-            <article class="cell cell-pad case-study showcase showcase-compact" data-reveal>
-              <div class="case-study-main">
-                <div class="case-study-head">
                   <a href="https://hassaanmaqsood.github.io/opencad/" class="case-study-logo">
                     <img class="logo-light" src="assets/opencad-logo.svg" alt="OpenCAD" />
                     <img class="logo-dark" src="assets/opencad-logo-dark.svg" alt="OpenCAD" />
@@ -950,7 +903,7 @@
           </div>
 
           <p class="verify-note label text-faint">
-            Need a calculator like this for your own product?
+            Need to integrate FEAScript into your own product?
             <a href="work-with-feascript.html">Work with FEAScript</a>.
           </p>
         </div>

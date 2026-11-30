@@ -201,8 +201,8 @@
             </div>
             <h1>Simulation apps, <span class="accent">built in the browser.</span></h1>
             <p>
-              Build finite element models, solve them in your browser and turn them into focused
-              applications. No installation, no desktop licenses.
+              Lay out finite element analyses on a project canvas, set each one up in a full editor, solve them
+              in your browser and turn them into focused applications. No installation, no desktop licenses.
             </p>
           </div>
 
@@ -218,8 +218,18 @@
             </div>
             <div class="grid grid-3">
               <article class="cell cell-pad">
-                <h3>Focused engineering applications</h3>
-                <p class="desc">Turn FEAScript models into purpose-specific web applications.</p>
+                <h3>Project canvas and analysis editor</h3>
+                <p class="desc">
+                  Each analysis is a block on a canvas, set up in an editor with a model tree, settings and a
+                  view of the mesh or the result.
+                </p>
+              </article>
+              <article class="cell cell-pad">
+                <h3>Grows with FEAScript</h3>
+                <p class="desc">
+                  New physics, geometry tools, meshers and 3D come to Studio with the FEAScript release that
+                  brings them.
+                </p>
               </article>
               <article class="cell cell-pad">
                 <h3>Browser-based simulation</h3>
@@ -229,22 +239,16 @@
                 </p>
               </article>
               <article class="cell cell-pad">
-                <h3>Controlled inputs and outputs</h3>
+                <h3>Focused engineering applications</h3>
                 <p class="desc">
-                  Choose which model parameters users can change and which results they receive.
-                </p>
-              </article>
-              <article class="cell cell-pad">
-                <h3>Interactive results</h3>
-                <p class="desc">
-                  Present numerical outputs and simulation visualizations through clear, application-specific
-                  interfaces.
+                  Turn FEAScript models into web applications: choose which parameters users can change and which
+                  results and plots they see.
                 </p>
               </article>
               <article class="cell cell-pad">
                 <h3>Sharing and embedding</h3>
                 <p class="desc">
-                  Share applications through a web link or embed them into another website.
+                  Share applications through a web link or embed them into another website (planned).
                 </p>
               </article>
               <article class="cell cell-pad">
@@ -259,9 +263,9 @@
               <p>First look</p>
             </div>
             <p>
-              The screenshots below are from the current development version and use the heat conduction model
-              of the <a href="tutorials/heat-conduction-2d-fin.html">2D fin tutorial</a>. The interface may
-              change before release.
+              The screenshots below are from the current development version. The fins use the heat conduction
+              model of the <a href="tutorials/heat-conduction-2d-fin.html">2D fin tutorial</a>. The interface
+              may change before release.
             </p>
 
             <div
@@ -273,22 +277,40 @@
               <div class="shots-track" tabindex="0">
                 <figure
                   class="shots-slide"
-                  data-label="Model"
+                  data-label="Canvas"
                   aria-roledescription="slide"
-                  aria-label="1 of 3"
+                  aria-label="1 of 4"
                 >
                   <img
-                    src="assets/feascript-studio-model.png"
-                    alt="FEAScript Studio model editor with mesh, physics, boundary condition, solve and plot blocks, and the temperature field of a 2D fin below"
+                    src="assets/feascript-studio-canvas.png"
+                    alt="FEAScript Studio project canvas with a shared mesh wired into two fin analyses, a lid-driven cavity and a cantilever beam"
                     width="1600"
                     height="956"
                   />
                   <figcaption>
-                    <strong>Model editor.</strong> The model is built from connected blocks, and the results
-                    open below the graph after a run.
+                    <strong>Project canvas.</strong> Each analysis is a block. A shared mesh feeds two fins of
+                    different materials.
                   </figcaption>
                 </figure>
-                <figure class="shots-slide" data-label="App" aria-roledescription="slide" aria-label="2 of 3">
+                <figure
+                  class="shots-slide"
+                  data-label="Analysis"
+                  aria-roledescription="slide"
+                  aria-label="2 of 4"
+                >
+                  <img
+                    src="assets/feascript-studio-model.png"
+                    alt="FEAScript Studio analysis editor with the model tree, the settings of a convection condition and the mesh with the top boundary marked"
+                    width="1600"
+                    height="956"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    <strong>Analysis editor.</strong> The model tree, the settings of the selected condition,
+                    and the mesh with the boundaries that the condition holds.
+                  </figcaption>
+                </figure>
+                <figure class="shots-slide" data-label="App" aria-roledescription="slide" aria-label="3 of 4">
                   <img
                     src="assets/feascript-studio-app.png"
                     alt="Cooling fin calculator app built in FEAScript Studio, with sliders for the inputs, the coldest temperature and a temperature plot"
@@ -305,7 +327,7 @@
                   class="shots-slide"
                   data-label="Code"
                   aria-roledescription="slide"
-                  aria-label="3 of 3"
+                  aria-label="4 of 4"
                 >
                   <img
                     src="assets/feascript-studio-code.png"
@@ -315,7 +337,8 @@
                     loading="lazy"
                   />
                   <figcaption>
-                    <strong>Code view.</strong> The model exported as plain FEAScript code for Node.js.
+                    <strong>Code view.</strong> Every analysis of the project exported as plain FEAScript code for
+                    Node.js.
                   </figcaption>
                 </figure>
               </div>

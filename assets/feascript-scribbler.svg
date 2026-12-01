@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="FEAScript Scribbler examples">
+  <title>FEAScript Scribbler examples</title>
+  <rect width="512" height="512" fill="#4d4d4d"/>
+  <g fill="none" stroke="#d4aa00" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 232 112 L 144 208 L 232 304"/>
+    <path d="M 280 208 L 368 304 L 280 400"/>
+  </g>
+</svg>

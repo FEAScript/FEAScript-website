@@ -829,7 +829,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 /* Logo-style "t": a long tail below the baseline */
 .wordmark .wm-t,
 .footer-wordmark .wm-t,
-.studio-mark .wm-t,
 .nav-brand .wm-t {
   display: inline;
   width: 0.3em;
@@ -2557,38 +2556,14 @@ html[data-theme="dark"] .case-study-logo .logo-dark {
   }
 }
 
-/* FEAScript Studio mark: the wordmark over the STUDIO blocks, wired as in the Studio editor. The wires carry
-   a mesh (green ports) and the physics (blue ports), like the ports of the app */
-.studio-mark {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 1.75rem;
-}
-
-.studio-mark-word {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.02em;
-  padding-bottom: 0.3em;
-  font-size: clamp(2rem, 6vw, 2.75rem);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--ink-strong);
-}
-
-.studio-mark-word > svg {
-  width: 0.72em;
-  height: 0.72em;
-  margin-right: 0.05em;
-}
-
+/* The STUDIO blocks under the hero wordmark of the Studio page: three blocks wired as in the Studio editor.
+   The wires carry a mesh (green ports) and the physics (blue ports), like the ports of the app */
 .studio-blocks {
   display: flex;
   align-items: center;
-  margin-top: 0.75rem;
-  font-size: clamp(0.8rem, 2.4vw, 1rem);
+  justify-content: center;
+  margin-top: 0.9rem;
+  font-size: clamp(0.9rem, 3.4vw, 1.4rem);
 }
 
 .studio-blocks > span {
@@ -3206,8 +3181,14 @@ html[data-theme="dark"] .nf-tri .tri-feet {
    ───────────────────────────────────────────────────────────── */
 
 /* One slide per view; swipe or scroll natively, arrows and dots are added by the script */
-.doc .shots {
-  margin-top: 1.5rem;
+.shots {
+  padding: 0 1.5rem 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .shots {
+    padding: 0 2.5rem 5rem;
+  }
 }
 
 .shots-track {
@@ -3217,7 +3198,6 @@ html[data-theme="dark"] .nf-tri .tri-feet {
   scroll-behavior: smooth;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  border-radius: 8px;
 }
 
 .shots-track::-webkit-scrollbar {
@@ -3244,16 +3224,23 @@ html[data-theme="dark"] .nf-tri .tri-feet {
   background: var(--bg-sunken);
 }
 
-.doc .shots-slide figcaption {
-  margin-top: 0.75rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-  text-align: center;
+/* The caption of a slide: label, title and text, as in the other cells of the site */
+.shots-slide figcaption {
+  max-width: 44rem;
+  margin-top: 1.5rem;
 }
 
-.shots-slide figcaption strong {
+.shots-slide figcaption h3 {
+  font-size: 1.5rem;
   font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--ink-strong);
+}
+
+.shots-slide figcaption p:last-child {
+  margin-top: 0.5rem;
+  color: var(--muted);
 }
 
 .shots-nav {
@@ -3261,10 +3248,10 @@ html[data-theme="dark"] .nf-tri .tri-feet {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
-.shots .shots-arrow {
+.shots-arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3278,28 +3265,22 @@ html[data-theme="dark"] .nf-tri .tri-feet {
   cursor: pointer;
 }
 
-/* Override the filled look of .doc buttons */
-.shots .shots-arrow:hover,
-.shots .shots-dot:hover {
-  opacity: 1;
-}
-
-.shots .shots-arrow:hover {
+.shots-arrow:hover {
   border-color: var(--ink);
 }
 
-.shots .shots-arrow svg {
+.shots-arrow svg {
   width: 1.125rem;
   height: 1.125rem;
 }
 
-.shots .shots-dots {
+.shots-dots {
   display: flex;
   gap: 0.25rem;
 }
 
 /* The visible dot is small; the button around it is large enough to tap */
-.shots .shots-dot {
+.shots-dot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3311,7 +3292,7 @@ html[data-theme="dark"] .nf-tri .tri-feet {
   cursor: pointer;
 }
 
-.shots .shots-dot::before {
+.shots-dot::before {
   content: "";
   width: 0.625rem;
   height: 0.625rem;
@@ -3322,17 +3303,17 @@ html[data-theme="dark"] .nf-tri .tri-feet {
     transform 0.2s ease;
 }
 
-.shots .shots-dot:hover::before {
+.shots-dot:hover::before {
   background: var(--muted);
 }
 
-.shots .shots-dot[aria-current="true"]::before {
+.shots-dot[aria-current="true"]::before {
   background: var(--gold);
   transform: scale(1.3);
 }
 
-.shots .shots-arrow:focus-visible,
-.shots .shots-dot:focus-visible {
+.shots-arrow:focus-visible,
+.shots-dot:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
@@ -3342,9 +3323,21 @@ html[data-theme="dark"] .nf-tri .tri-feet {
     scroll-behavior: auto;
   }
 
-  .shots .shots-dot::before {
+  .shots-dot::before {
     transition: none;
   }
+}
+
+/* Release badges in a cell */
+.stat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.stat img {
+  height: 20px;
 }
 
 /* ─────────────────────────────────────────────────────────────

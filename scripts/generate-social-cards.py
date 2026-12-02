@@ -27,7 +27,7 @@ PAGES = {
     "home": ("index.html", "javascript finite element library", "tutorials/heat-conduction-2d-fin-results.png",
              "A JavaScript finite element library, for the web."),
     "studio": ("studio.html", "feascript studio", "assets/feascript-studio-results.png",
-               "Finite element analysis, built in the browser."),
+               "A graphical environment|for FEAScript."),
     "tutorials": ("tutorials/index.html", "tutorials", "tutorials/solidification-front-2d-results.png",
                   "Learn by running, with step-by-step tutorials."),
     "work-with-feascript": ("work-with-feascript.html", "work with feascript", "assets/feascript-studio-app.png",
@@ -84,15 +84,15 @@ TEMPLATE = """<!doctype html>
 <link href="{root}/feascript-website.css" rel="stylesheet">
 <style>
   html, body {{ margin: 0; width: 1200px; height: 630px; overflow: hidden; }}
-  body {{ display: grid; grid-template-columns: 560px 1fr; gap: 48px; align-items: center; padding: 56px 64px;
+  body {{ display: grid; grid-template-columns: 510px 1fr; gap: 36px; align-items: center; padding: 44px 48px;
          box-sizing: border-box; background-color: var(--bg); }}
   .card-text {{ display: flex; flex-direction: column; height: 100%; justify-content: space-between; }}
-  .card-text .nav-brand {{ font-size: 2.25rem; }}
-  .card-text .eyebrow {{ margin: 0 0 1.25rem; }}
+  .card-text .nav-brand {{ font-size: 3rem; }}
+  .card-text .eyebrow {{ margin: 0 0 1.1rem; zoom: 1.45; }}
   .card-title .accent {{ color: var(--gold-ink); font-weight: 400; }}
   .card-title {{ margin: 0; font-size: {title_size}px; font-weight: 300; line-height: 1.12; letter-spacing: -0.01em;
                 color: var(--ink-strong); }}
-  .card-url {{ font-family: var(--font-mono); font-size: 18px; color: var(--muted); }}
+  .card-url {{ font-family: var(--font-mono); font-size: 24px; color: var(--muted); }}
   .card-picture {{ display: flex; align-items: center; justify-content: center; height: 100%; }}
   .card-picture img {{ max-width: 100%; max-height: 100%; border: 1px solid var(--line); border-radius: 6px;
                       background: #fff; padding: {pad}px; box-sizing: border-box; }}
@@ -121,9 +121,13 @@ def page_title(page):
 
 
 def accented(title):
-    """The title with its second part in gold, as on the site's headings: a variant in parentheses, or the words
-    after the first comma."""
+    """The title with its second part in gold, as on the site's headings: the words after a "|" (for a title that
+    has no comma, written as the page heading has it), a variant in parentheses, or the words after the first
+    comma."""
     escaped = html.escape(title)
+    if "|" in escaped:
+        head, tail = escaped.split("|", 1)
+        return f'{head} <span class="accent">{tail}</span>'
     if " (" in escaped:
         head, tail = escaped.split(" (", 1)
         return f'{head} <span class="accent">({tail}</span>'
@@ -140,7 +144,7 @@ def render(name, page, eyebrow, picture, title):
         wordmark=WORDMARK,
         eyebrow=html.escape(eyebrow),
         title=accented(title),
-        title_size=52 if len(title) < 45 else 44,
+        title_size=62 if len(title) < 45 else 54,
         picture=picture,
         pad=0 if picture.startswith("assets/") else 12,
     )
@@ -155,7 +159,7 @@ def render(name, page, eyebrow, picture, title):
              f"--screenshot={output}", "file://" + source],
             check=True, capture_output=True, timeout=120,
         )
-    print(f"assets/social-{name}.png  {title}")
+    print(f"assets/social-{name}.png  {title.replace('|', ' ')}")
 
 
 if __name__ == "__main__":

@@ -17,14 +17,14 @@
     <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
     <meta
       name="description"
-      content="FEAScript Studio is a graphical environment for finite element analysis in the browser, built on FEAScript, with an app builder for sharing models"
+      content="FEAScript Studio is a graphical environment for finite element analysis in the browser: wire meshes, analyses and apps together as blocks, set each one up in an editor, solve, review and export the results, or turn a model into an app"
     />
     <!-- Link previews (LinkedIn, Bluesky and others); cards from scripts/generate-social-cards.py -->
     <link rel="canonical" href="https://feascript.com/studio.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FEAScript" />
     <meta property="og:title" content="Studio · FEAScript" />
-    <meta property="og:description" content="FEAScript Studio is a graphical environment for finite element analysis in the browser, built on FEAScript, with an app builder for sharing models" />
+    <meta property="og:description" content="FEAScript Studio is a graphical environment for finite element analysis in the browser: wire meshes, analyses and apps together as blocks, set each one up in an editor, solve, review and export the results, or turn a model into an app" />
     <meta property="og:url" content="https://feascript.com/studio.html" />
     <meta property="og:image" content="https://feascript.com/assets/social-studio.png" />
     <meta property="og:image:width" content="1200" />
@@ -32,7 +32,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="keywords"
-      content="finite elements, fem, galerkin, cfd, computational mechanics, javascript, FEAScript Studio, engineering applications, browser-based simulation, cloud"
+      content="finite elements, fem, galerkin, cfd, computational mechanics, javascript, FEAScript Studio, engineering applications, browser-based simulation, simulation apps"
     />
 
     <script>
@@ -176,192 +176,286 @@
     </header>
 
     <main id="main">
-      <section class="section">
-        <div class="section-frame">
-          <div class="eyebrow label">
-            <p data-doc-bar>FEAScript Studio</p>
-          </div>
+      <!-- ───────────── HERO ───────────── -->
+      <section class="hero">
+        <div class="hero-inner">
+          <canvas id="mesh-canvas" aria-hidden="true"></canvas>
 
-          <div class="section-head doc-head">
-            <div class="studio-mark" role="img" aria-label="FEAScript Studio">
-              <span class="studio-mark-word" aria-hidden="true">
-                <svg viewBox="14 79 242 242">
+          <div class="hero-content">
+            <div class="wordmark-wrap">
+              <div class="wordmark" role="img" aria-label="FEAScript Studio">
+                <svg viewBox="14 79 242 242" aria-hidden="true">
                   <polygon points="17,254 190,82 253,317" fill="#d4aa00" />
                 </svg>
-                <span
+                <span aria-hidden="true"
                   >FEAScrip<svg class="wm-t" viewBox="0 0 30 115" fill="none" stroke="currentColor">
                     <path stroke-width="5.9" d="M15 0V100A11.4 11.4 0 0 0 26.4 111.4H29.5" />
                     <path stroke-width="5.4" d="M0.4 16.9H29.6" /></svg
                 ></span>
-              </span>
-              <span class="studio-blocks" aria-hidden="true">
+              </div>
+              <div class="studio-blocks" aria-hidden="true">
                 <span class="b-green">ST</span><i class="wire w-mesh"><svg viewBox="0 0 16 7" preserveAspectRatio="none"><path d="M0 0C8 0 8 7 16 7" /></svg></i><span class="b-blue">UD</span
                 ><i class="wire w-physics up"><svg viewBox="0 0 16 7" preserveAspectRatio="none"><path d="M0 7C8 7 8 0 16 0" /></svg></i><span class="b-crimson">IO</span>
-              </span>
+              </div>
             </div>
-            <h1>Finite element analysis, <span class="accent">built in the browser.</span></h1>
-            <p>
-              Wire meshes, analyses and apps together as blocks, set each one up in a full editor and solve it in
-              your browser. Review and export the results, or turn a model into a focused app. No installation, no
-              desktop licenses.
+
+            <h1>A graphical environment <span class="accent">for FEAScript.</span></h1>
+            <p class="hero-lede">
+              Wire meshes, analyses and apps together as blocks, set each one up in a full editor and solve it in your
+              browser. Review and export the results, or turn a model into a focused app. No installation, no desktop
+              licenses.
+            </p>
+
+            <div class="hero-actions">
+              <a class="cmd cmd-link" href="#waitlist">
+                <span class="cmd-prompt" aria-hidden="true">&rarr;</span>
+                <span>Join the waitlist</span>
+              </a>
+            </div>
+
+            <div class="hero-meta label">
+              <span>In development</span>
+              <span>Runs in your browser</span>
+              <a href="https://github.com/FEAScript/FEAScript-core">Open-source core on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── 01 FEATURES ───────────── -->
+      <section id="features" class="section">
+        <div class="section-frame">
+          <div class="eyebrow label">
+            <p>Features</p>
+          </div>
+
+          <div class="section-head">
+            <h2 data-reveal>Finite element simulation, <span class="accent">without the setup.</span></h2>
+            <p data-reveal>
+              Studio brings meshing, physics, solving and post-processing into one browser tab, on top of the
+              open-source FEAScript library. It grows with the library: new physics, geometry tools, meshers and 3D
+              come to Studio with the FEAScript release that brings them. The screenshots are from the current
+              development version.
             </p>
           </div>
 
-          <div class="doc">
-            <p class="highlight-container">
-              <span class="tag">In development</span>
-              <strong>FEAScript Studio is currently under development.</strong> Join the waitlist below to
-              receive updates, suggest engineering workflows and participate in early testing.
+          <div class="shots" data-carousel aria-roledescription="carousel" aria-label="FEAScript Studio screenshots">
+            <div class="shots-track" tabindex="0">
+              <figure class="shots-slide" data-label="Project" aria-roledescription="slide" aria-label="1 of 7">
+                <img
+                  src="assets/feascript-studio-canvas.png"
+                  alt="Blocks of a project: a fin mesh wired into two fin analyses and a cooling fin app, beside a lid-driven cavity and a cantilever beam with their own meshes"
+                  width="1600"
+                  height="956"
+                />
+                <figcaption>
+                  <p class="fig-label">Project</p>
+                  <h3>Blocks, wired in order</h3>
+                  <p>
+                    A mesh, an analysis for each problem and an app are blocks, wired in the order of the work. One mesh
+                    can feed several analyses. Parameters, sweeps and coupled analyses are planned.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure class="shots-slide" data-label="Analysis" aria-roledescription="slide" aria-label="2 of 7">
+                <img
+                  src="assets/feascript-studio-model.png"
+                  alt="Analysis editor with the model tree, the settings of a convection condition and the mesh with the top boundary marked"
+                  width="1600"
+                  height="956"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <p class="fig-label">Analysis</p>
+                  <h3>A full analysis editor</h3>
+                  <p>
+                    A tree for the mesh, physics, boundary conditions, solver and results, the settings of each part, and
+                    a view of the mesh or the result. Pick boundaries in the view; Studio checks a model before it solves.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure class="shots-slide" data-label="Physics" aria-roledescription="slide" aria-label="3 of 7">
+                <img
+                  src="assets/feascript-studio-physics.png"
+                  alt="Physics menu of the Studio ribbon, with the planned physics shown with the FEAScript release that brings them"
+                  width="1600"
+                  height="956"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <p class="fig-label">Physics</p>
+                  <h3>Five models, more with each release</h3>
+                  <p>
+                    Heat conduction, creeping flow, front propagation, general-form PDEs and beams, each with examples.
+                    Transient heat and 2D elasticity come with FEAScript 0.6, 3D heat with 0.7.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure class="shots-slide" data-label="Meshing" aria-roledescription="slide" aria-label="4 of 7">
+                <img
+                  src="assets/feascript-studio-mesh.png"
+                  alt="Mesh editor with a fin meshed with unstructured triangles, its domain, elements and named boundaries"
+                  width="1600"
+                  height="956"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <p class="fig-label">Meshing</p>
+                  <h3>Structured, unstructured or Gmsh</h3>
+                  <p>
+                    Generate structured quadrilaterals or unstructured triangles, or import a Gmsh <code>.msh</code> file.
+                    The mesh editor shows the mesh, its size and its named boundaries. Sketches and multi-block meshes are
+                    planned.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure class="shots-slide" data-label="Results" aria-roledescription="slide" aria-label="5 of 7">
+                <img
+                  src="assets/feascript-studio-results.png"
+                  alt="Temperature field of a fin with contour lines, and the temperature along a line drawn across it"
+                  width="1600"
+                  height="956"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <p class="fig-label">Results</p>
+                  <h3>Plots, profiles and export</h3>
+                  <p>
+                    Plot fields with contour lines, read a result along a line as a chart or CSV, and export VTU for
+                    ParaView. A run log lists what each solve did.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure class="shots-slide" data-label="App and code" aria-roledescription="slide" aria-label="6 of 7">
+                <img
+                  src="assets/feascript-studio-app.png"
+                  alt="Cooling fin calculator built in Studio, with sliders for the inputs, the coldest temperature and a temperature plot"
+                  width="1600"
+                  height="956"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <p class="fig-label">App and code</p>
+                  <h3>Models as apps, and as plain code</h3>
+                  <p>
+                    Choose the inputs a user can change, the results they see and checks such as a temperature limit.
+                    Every analysis also exports as a FEAScript script for Node.js, so a model never depends on Studio.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure class="shots-slide" data-label="Materials" aria-roledescription="slide" aria-label="7 of 7">
+                <img
+                  src="assets/feascript-studio-materials.png"
+                  alt="Materials browser with a search for bronze, the list of matches and the properties and source of phosphor bronze"
+                  width="1600"
+                  height="956"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <p class="fig-label">Materials</p>
+                  <h3>A library of 49 materials</h3>
+                  <p>
+                    Common metals, plastics, construction materials and fluids, with typical values from FreeCAD
+                    material cards. Search the list, see the properties and the card each comes from, and pick one to
+                    fill in a coefficient.
+                  </p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── 02 WORKFLOW ───────────── -->
+      <section id="workflow" class="section">
+        <div class="section-frame">
+          <div class="eyebrow label">
+            <p>Workflow</p>
+          </div>
+
+          <div class="section-head">
+            <h2 data-reveal>From setup to <span class="accent">results.</span></h2>
+            <p data-reveal>
+              Engineers keep full control of the model, from the mesh to the solver. Code and apps are ways to
+              share it.
             </p>
+          </div>
 
-            <div class="eyebrow label" role="heading" aria-level="2">
-              <p>Key capabilities</p>
-            </div>
-            <div class="grid grid-3">
-              <article class="cell cell-pad">
-                <h3>Blocks and editors</h3>
-                <p class="desc">
-                  Meshes, analyses and apps are blocks wired together, each set up in an editor with a tree,
-                  settings and a view of the mesh, the result or the app.
-                </p>
-              </article>
-              <article class="cell cell-pad">
-                <h3>Grows with FEAScript</h3>
-                <p class="desc">
-                  New physics, geometry tools, meshers and 3D come to Studio with the FEAScript release that
-                  brings them.
-                </p>
-              </article>
-              <article class="cell cell-pad">
-                <h3>Browser-based simulation</h3>
-                <p class="desc">
-                  Run supported calculations without requiring the application user to install any desktop
-                  software.
-                </p>
-              </article>
-              <article class="cell cell-pad">
-                <h3>Focused engineering applications</h3>
-                <p class="desc">
-                  Turn FEAScript models into web applications: choose which parameters users can change and which
-                  results and plots they see.
-                </p>
-              </article>
-              <article class="cell cell-pad">
-                <h3>Sharing and embedding</h3>
-                <p class="desc">
-                  Share applications through a web link or embed them into another website (planned).
-                </p>
-              </article>
-              <article class="cell cell-pad">
-                <h3>JavaScript access</h3>
-                <p class="desc">
-                  Use FEAScript Core directly for advanced model and application development.
-                </p>
-              </article>
-            </div>
+          <div class="grid grid-3">
+            <article class="cell cell-pad" data-reveal>
+              <h3>Set up</h3>
+              <p class="desc">
+                Add a mesh and an analysis for each problem, set the mesh in the mesh editor and the physics, boundary
+                conditions and solver in the analysis editor, or start from an example.
+              </p>
+            </article>
+            <article class="cell cell-pad" data-reveal>
+              <h3>Solve and review</h3>
+              <p class="desc">
+                Studio checks the model, then the FEAScript core solves it in your browser. Review fields,
+                profiles and the run log, then refine the model.
+              </p>
+            </article>
+            <article class="cell cell-pad" data-reveal>
+              <h3>Export and share</h3>
+              <p class="desc">
+                Export results as CSV or VTU and the model as FEAScript code, or make it an app with chosen
+                inputs, outputs and checks. Sharing apps by link or embed is planned.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-            <div class="eyebrow label" id="first-look" role="heading" aria-level="2">
-              <p>First look</p>
-            </div>
-            <p>
-              The screenshots below are from the current development version. The fins use the heat conduction
-              model of the <a href="tutorials/heat-conduction-2d-fin.html">2D fin tutorial</a>. The interface
-              may change before release.
+      <!-- ───────────── 03 OPEN SOURCE ───────────── -->
+      <section id="open-source" class="section">
+        <div class="section-frame">
+          <div class="eyebrow label">
+            <p>Open source</p>
+          </div>
+
+          <div class="section-head">
+            <h2 data-reveal>Built on an <span class="accent">open foundation.</span></h2>
+            <p data-reveal>
+              Studio solves with FEAScript, the open-source JavaScript finite element library. Your models are
+              never locked into a black box.
             </p>
+          </div>
 
-            <div
-              class="shots"
-              data-carousel
-              aria-roledescription="carousel"
-              aria-label="FEAScript Studio screenshots"
-            >
-              <div class="shots-track" tabindex="0">
-                <figure
-                  class="shots-slide"
-                  data-label="Blocks"
-                  aria-roledescription="slide"
-                  aria-label="1 of 5"
-                >
+          <div class="grid grid-3">
+            <article class="cell cell-pad" data-reveal>
+              <h3>Open core</h3>
+              <p class="desc">The solver is public, auditable and free to use under the MIT license.</p>
+              <div class="stat">
+                <a href="https://github.com/FEAScript/FEAScript-core/releases">
                   <img
-                    src="assets/feascript-studio-canvas.png"
-                    alt="FEAScript Studio blocks: a fin mesh wired into two fin analyses and a cooling fin app, beside a lid-driven cavity and a cantilever beam with their own meshes"
-                    width="1600"
-                    height="956"
+                  src="https://img.shields.io/github/v/release/FEAScript/FEAScript-core?logo=github"
+                  alt="GitHub release"
                   />
-                  <figcaption>
-                    <strong>Blocks.</strong> Meshes, analyses and an app, wired in the order of the work. One mesh
-                    feeds two fins with different thermal conductivities.
-                  </figcaption>
-                </figure>
-                <figure
-                  class="shots-slide"
-                  data-label="Analysis"
-                  aria-roledescription="slide"
-                  aria-label="2 of 5"
-                >
-                  <img
-                    src="assets/feascript-studio-model.png"
-                    alt="FEAScript Studio analysis editor with the model tree, the settings of a convection condition and the mesh with the top boundary marked"
-                    width="1600"
-                    height="956"
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    <strong>Analysis editor.</strong> The model tree, the settings of the selected condition,
-                    and the mesh with the boundaries that the condition holds.
-                  </figcaption>
-                </figure>
-                <figure class="shots-slide" data-label="App" aria-roledescription="slide" aria-label="3 of 5">
-                  <img
-                    src="assets/feascript-studio-app.png"
-                    alt="Cooling fin calculator app built in FEAScript Studio, with sliders for the inputs, the coldest temperature and a temperature plot"
-                    width="1600"
-                    height="956"
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    <strong>App.</strong> The same model as a cooling fin calculator, with selected inputs, a
-                    result check and a plot. Every analysis also exports as plain FEAScript code for Node.js.
-                  </figcaption>
-                </figure>
-                <figure
-                  class="shots-slide"
-                  data-label="Mesh"
-                  aria-roledescription="slide"
-                  aria-label="4 of 5"
-                >
-                  <img
-                    src="assets/feascript-studio-mesh.png"
-                    alt="FEAScript Studio mesh editor with the fin meshed with unstructured triangles, its domain, elements and named boundaries"
-                    width="1600"
-                    height="956"
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    <strong>Mesh editor.</strong> The fin meshed with unstructured triangles, with its domain,
-                    elements and named boundaries.
-                  </figcaption>
-                </figure>
-                <figure
-                  class="shots-slide"
-                  data-label="Materials"
-                  aria-roledescription="slide"
-                  aria-label="5 of 5"
-                >
-                  <img
-                    src="assets/feascript-studio-materials.png"
-                    alt="FEAScript Studio materials browser with a search for bronze, the list of matches and the properties and source of phosphor bronze"
-                    width="1600"
-                    height="956"
-                    loading="lazy"
-                  />
-                  <figcaption>
-                    <strong>Materials.</strong> A searchable list of common metals, plastics, construction materials
-                    and fluids, with their properties and the FreeCAD material card each comes from.
-                  </figcaption>
-                </figure>
+                </a>
+                <a href="https://www.npmjs.com/package/feascript">
+                  <img src="https://img.shields.io/npm/v/feascript" alt="npm version" />
+                </a>
               </div>
-            </div>
+              <a class="btn btn-outline btn-sm" href="https://github.com/FEAScript/FEAScript-core">View source</a>
+            </article>
+
+            <article class="cell cell-pad" data-reveal>
+              <h3>Checked against known answers</h3>
+              <p class="desc">
+                Every result comes from the FEAScript core, which is tested against exact solutions and
+                published benchmarks such as NAFEMS T4 on every change. The tests are public.
+              </p>
+              <a class="btn btn-outline btn-sm" href="https://docs.feascript.com/verification/overview"
+                >See the verification</a
+              >
+            </article>
+
+            <article class="cell cell-pad" data-reveal>
+              <h3>Community driven</h3>
+              <p class="desc">Follow the roadmap, request workflows and help shape what Studio becomes.</p>
+              <a class="btn btn-outline btn-sm" href="https://discord.gg/3DVjNcuW4f">Join Discord</a>
+            </article>
           </div>
         </div>
       </section>
@@ -373,7 +467,9 @@
             <div class="cta-main">
               <p class="label text-faint">Early access</p>
               <h2 data-reveal>Join the <span class="accent">waitlist.</span></h2>
-              <p class="lede">Receive updates and take part in early testing.</p>
+              <p class="lede">
+                Receive updates, suggest engineering workflows and take part in early testing.
+              </p>
 
               <form
                 class="maillist-form"
@@ -391,7 +487,7 @@
                     name="subscribe"
                     id="mc-embedded-subscribe"
                     class="btn btn-solid"
-                    value="Subscribe"
+                    value="Join waitlist"
                   />
                 </div>
                 <p class="maillist-disclosure">You will also be subscribed to the FEAScript mailing list.</p>
@@ -407,7 +503,6 @@
                 </div>
               </form>
             </div>
-
           </div>
         </div>
       </section>

@@ -15,6 +15,8 @@ to a page.
 5. The file in this folder is the source. Every copy (inlined in a stylesheet, or kept in the documentation or in
    Studio) is the same drawing as the file.
 6. Files in this folder never move or get renamed: READMEs, the npm page and other sites link to them.
+7. Colour belongs to the physics. A physics icon takes its physics colour; every other icon, tile or interface
+   icon, is `--gold-ink`. No other group gets a colour of its own.
 
 ## 1. FEAScript tiles: `feascript-<name>.svg`
 
@@ -118,9 +120,6 @@ These are not topics.
 | `icon-get-started.svg`   | Getting started                | Not used at present     |
 | `icon-pricing.svg`       | Pricing                        | Not used at present     |
 | `icon-workflow.svg`      | Workflow                       | Not used at present     |
-
-**Open:** the website's stylesheet draws a lab flask for `tris-lab`, where the file, the documentation and the blog
-draw the pixel Tri.
 
 ## Other images in this folder
 

@@ -222,69 +222,64 @@
      LIVE QUICK-START RESULT
      ───────────────────────────────────────────────────────────── */
 
-  // Solve the quick-start example in the page, and keep its code in step with the sliders
+  // Solve the quick-start example in the page, and keep its code in step with the sliders and the hole
   const live = document.getElementById("qs-panel-live");
   if (live && codeBlock) {
+    const stage = live.querySelector(".qs-stage");
     const plotDiv = document.getElementById("qs-plot");
+    const handle = document.getElementById("qs-hole");
     const status = document.getElementById("qs-status");
     const hkSteps = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50]; // h/k spans orders of magnitude
     const inputs = {
       temp: document.getElementById("qs-temp"),
       hk: document.getElementById("qs-hk"),
       ext: document.getElementById("qs-ext"),
+      r: document.getElementById("qs-r"),
     };
     const outputs = {
       temp: document.getElementById("qs-temp-out"),
       hk: document.getElementById("qs-hk-out"),
       ext: document.getElementById("qs-ext-out"),
+      r: document.getElementById("qs-r-out"),
     };
     const meshButton = document.getElementById("qs-mesh");
+    const hole = { x: 2, y: 1, r: Number(inputs.r.value) }; // Where the hole is now: it moves with the pointer
+    const WALL = 0.1; // The least fin left around the hole, in m
     const baseCode = codeBlock.textContent;
-    let worker = null; // Solves and samples the example off the main thread (qs-worker.js)
+    let worker = null; // Meshes, solves and samples the example off the main thread (qs-worker.js)
     let version = "";
-    let meshLines = null; // Element edges as one polyline, with null gaps between edges
-    let solution = null; // The latest result from the worker: field trace, plot layout and node coordinates
+    let grid = null; // The plot grid of the worker: the fin size and the number of points along x and y
+    let solution = null; // The latest result from the worker: field, mesh edges and the values it was solved for
     const sent = []; // The values of each solve sent to the worker, in order, so the labels match the field they sit on
     let showMesh = false;
     let busy = false;
     let pending = false;
-    let moving = false; // A slider is moving: draw a coarser field, which Plotly draws in about half the time
+    let moving = false; // A slider or the hole is moving: draw a coarser field, which Plotly draws in about half the time
     let settleTimer;
-    let coarse = null; // The points of the coarser plot grid
 
-    // The grid is the same for every result: pick its coarse points once
-    const coarseField = (field) => {
-      if (!coarse || coarse.size !== field.z.length) {
-        // Every second grid line, and the last one, so the field still reaches the edges
-        const keep = (values) => {
-          const lines = [...new Set(values)].sort((a, b) => a - b);
-          return new Set(lines.filter((_, i) => i % 2 === 0 || i === lines.length - 1));
-        };
-        const keepX = keep(field.x);
-        const keepY = keep(field.y);
-        const points = [];
-        field.x.forEach((x, i) => {
-          if (keepX.has(x) && keepY.has(field.y[i])) points.push(i);
-        });
-        coarse = {
-          size: field.z.length,
-          points,
-          x: points.map((i) => field.x[i]),
-          y: points.map((i) => field.y[i]),
-        };
-      }
-      return { ...field, x: coarse.x, y: coarse.y, z: coarse.points.map((i) => field.z[i]) };
+    // Every second grid line, and the last one, so the field still reaches the edges
+    const everySecond = (list) => list.filter((_, i) => i % 2 === 0 || i === list.length - 1);
+
+    const keepHoleInside = () => {
+      if (!grid) return;
+      hole.x = Math.min(Math.max(hole.x, hole.r + WALL), grid.W - hole.r - WALL);
+      hole.y = Math.min(Math.max(hole.y, hole.r + WALL), grid.H - hole.r - WALL);
     };
 
+    const round = (value) => Math.round(value * 100) / 100;
     const values = () => ({
       temp: Number(inputs.temp.value),
       hk: hkSteps[Number(inputs.hk.value)],
       ext: Number(inputs.ext.value),
+      hole: { x: round(hole.x), y: round(hole.y), r: Number(inputs.r.value) },
     });
 
-    // Write the values into the boundary conditions of the code, keeping the comments aligned
-    const updateCode = ({ temp, hk, ext }) => {
+    const holeLine = /const hole = \{ x: [-\d.]+, y: [-\d.]+, r: [-\d.]+ \}/;
+
+    // Write the values into the code, keeping the comments of the boundary conditions aligned
+    const updateCode = ({ temp, hk, ext, hole: { x, y, r } }) => {
       const lines = baseCode.split("\n").map((line) => {
+        if (holeLine.test(line)) return line.replace(holeLine, `const hole = { x: ${x}, y: ${y}, r: ${r} }`);
         if (!line.includes("addBoundaryCondition")) return line;
         const comment = line.indexOf("//");
         const code = line
@@ -299,14 +294,18 @@
       markValues();
     };
 
-    // Mark the numbers the sliders set, and scroll the code to them
+    // Mark the numbers the sliders and the hole set, and scroll the code to them
     const markValues = () => {
       const text = codeBlock.textContent;
       const starts = new Set();
-      for (const bc of text.matchAll(/type: "(?:constantTemperature|convection)", ([^}]+)\}/g)) {
-        const offset = bc.index + bc[0].indexOf(bc[1]);
-        for (const number of bc[1].matchAll(/\d+(?:\.\d+)?/g)) starts.add(offset + number.index);
-      }
+      const mark = (pattern, group) => {
+        for (const found of text.matchAll(pattern)) {
+          const offset = found.index + found[0].indexOf(found[group]);
+          for (const number of found[group].matchAll(/-?\d+(?:\.\d+)?/g)) starts.add(offset + number.index);
+        }
+      };
+      mark(/type: "(?:constantTemperature|convection)", ([^}]+)\}/g, 1);
+      mark(/const hole = (\{[^}]+\})/g, 1);
       let offset = 0;
       let first = null;
       codeBlock.childNodes.forEach((node) => {
@@ -318,18 +317,36 @@
       });
       if (!first) return;
       const box = codeBlock.getBoundingClientRect();
-      const mark = first.getBoundingClientRect();
-      if (mark.top < box.top || mark.bottom > box.bottom) {
-        codeBlock.scrollTop += mark.top - box.top - codeBlock.clientHeight / 3;
+      const markRect = first.getBoundingClientRect();
+      if (markRect.top < box.top || markRect.bottom > box.bottom) {
+        codeBlock.scrollTop += markRect.top - box.top - codeBlock.clientHeight / 3;
       }
     };
 
     const meshColor = () => getComputedStyle(live).getPropertyValue("--ink-strong").trim();
 
-    const showValues = ({ temp, hk, ext }) => {
+    const showValues = ({ temp, hk, ext, hole: { r } }) => {
       outputs.temp.textContent = `${temp} °C`;
       outputs.hk.textContent = `${hk} m⁻¹`;
       outputs.ext.textContent = `${ext} °C`;
+      outputs.r.textContent = `${r.toFixed(2)} m`;
+    };
+
+    // Put the handle over the hole where it is now, in the pixels of the drawn plot
+    const placeHandle = () => {
+      const full = plotDiv._fullLayout;
+      const svg = plotDiv.querySelector(".main-svg");
+      if (!full || !svg) return;
+      const svgBox = svg.getBoundingClientRect();
+      const stageBox = stage.getBoundingClientRect();
+      const left = svgBox.left - stageBox.left + full.xaxis._offset;
+      const top = svgBox.top - stageBox.top + full.yaxis._offset;
+      const size = full.xaxis.l2p(hole.r) - full.xaxis.l2p(0);
+      handle.style.left = `${left + full.xaxis.l2p(hole.x)}px`;
+      handle.style.top = `${top + full.yaxis.l2p(hole.y)}px`;
+      handle.style.width = handle.style.height = `${2 * size}px`;
+      handle.classList.toggle("is-small", 2 * size < 76); // Too small for "Drag me"
+      handle.hidden = false;
     };
 
     // Draw the latest result in one go: Plotly draws with fixed colours, so take them from the site tokens, and add
@@ -339,10 +356,9 @@
       const css = getComputedStyle(live);
       const ink = css.getPropertyValue("--muted").trim();
       const line = css.getPropertyValue("--line").trim();
-      const { nodesXCoordinates: xs, nodesYCoordinates: ys } = solution.nodes;
-      const xRange = [Math.min(...xs), Math.max(...xs)];
-      const yRange = [Math.min(...ys), Math.max(...ys)];
-      const aspect = (yRange[1] - yRange[0]) / (xRange[1] - xRange[0]);
+      const xRange = [0, grid.W];
+      const yRange = [0, grid.H];
+      const aspect = grid.H / grid.W;
       // Keep the plot no taller than about 24rem, so the sliders stay in view
       const style = getComputedStyle(plotDiv);
       const room = plotDiv.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
@@ -351,10 +367,10 @@
       const margin = { l: 40, r: 104, t: 10, b: 34, autoexpand: false };
       const sides = margin.l + margin.r;
       const width = Math.round(Math.min(room, 340 / aspect + sides));
-      const xMid = (xRange[0] + xRange[1]) / 2;
-      const yMid = (yRange[0] + yRange[1]) / 2;
+      const xMid = grid.W / 2;
+      const yMid = grid.H / 2;
       // Name the boundary condition on each side, with the values the sliders set
-      const { temp, hk, ext } = solution.values;
+      const { temp, hk, ext, hole: drawn } = solution.values;
       // Small and see-through, so the labels do not hide the field underneath
       const label = (text, x, y, extra) => ({
         text,
@@ -370,8 +386,7 @@
       // On a phone the sliders below show the values, so the label names the condition only
       const convection = width < 480 ? "Convection" : `Convection, h/k = ${hk} m⁻¹, T<sub>ext</sub> = ${ext} °C`;
       // A preview: fixed to the domain (so the mesh overlay does not pad the axes), with no zoom or pan
-      const axis = (base, range) => ({
-        ...base,
+      const axis = (range) => ({
         title: { text: "" },
         gridcolor: line,
         zeroline: false,
@@ -380,38 +395,60 @@
         fixedrange: true,
       });
       const layout = {
-        ...solution.layout,
-        title: { text: "" },
         width,
         height: Math.round((width - sides) * aspect) + margin.t + margin.b,
         margin,
+        dragmode: false,
         annotations: [
           label(`T = ${temp} °C`, xMid, yRange[0], { yanchor: "bottom", yshift: 4 }),
           label(`T = ${temp} °C`, xRange[1], yMid, { xanchor: "right", xshift: -4, textangle: -90 }),
           label("Symmetry", xRange[0], yMid, { xanchor: "left", xshift: 4, textangle: -90 }),
           label(convection, xMid, yRange[1], { yanchor: "top", yshift: -4 }),
-          label("Convection", 2, 1), // Hole centre
+        ],
+        // The exact hole, over the field: the plot grid alone would give it a stepped edge
+        shapes: [
+          {
+            type: "circle",
+            xref: "x",
+            yref: "y",
+            x0: drawn.x - drawn.r,
+            x1: drawn.x + drawn.r,
+            y0: drawn.y - drawn.r,
+            y1: drawn.y + drawn.r,
+            fillcolor: css.getPropertyValue("--bg").trim(),
+            line: { color: css.getPropertyValue("--line-strong").trim(), width: 1 },
+            layer: "above",
+          },
         ],
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
         font: { family: "Roboto, sans-serif", size: 13, color: ink },
         hoverlabel: { font: { family: "Roboto, sans-serif", size: 13 } },
-        xaxis: axis(solution.layout.xaxis, xRange),
-        yaxis: axis(solution.layout.yaxis, yRange),
+        xaxis: axis(xRange),
+        yaxis: axis(yRange),
       };
+      const rows = moving ? everySecond(solution.z).map(everySecond) : solution.z;
       const traces = [
         {
-          ...(moving ? coarseField(solution.field) : solution.field),
-          colorbar: { ...solution.field.colorbar, title: { text: "T (°C)", side: "right" }, thickness: 14 },
+          type: "contour",
+          x: moving ? everySecond(grid.x) : grid.x,
+          y: moving ? everySecond(grid.y) : grid.y,
+          z: rows,
+          connectgaps: false,
+          hoverongaps: false,
+          line: { smoothing: 0.85 },
+          contours: { coloring: "heatmap", showlabels: false },
+          colorbar: { title: { text: "T (°C)", side: "right" }, thickness: 14 },
+          name: "Temperature",
         },
       ];
-      if (showMesh && meshLines) {
+      if (showMesh) {
         traces.push({
           type: "scatter",
           mode: "lines",
           name: "mesh",
-          x: meshLines.x,
-          y: meshLines.y,
+          x: solution.meshLines.x,
+          y: solution.meshLines.y,
           line: { width: 0.5, color: meshColor() },
           opacity: 0.45,
           hoverinfo: "skip",
@@ -419,10 +456,10 @@
         });
       }
       if (!plotDiv.data) plotDiv.textContent = ""; // Clear the loading message before the first plot
-      window.Plotly.react(plotDiv, traces, layout, { responsive: true });
+      window.Plotly.react(plotDiv, traces, layout, { responsive: true, displayModeBar: false }).then(placeHandle);
     };
 
-    // Send the slider values to the worker; while it works, keep only the latest values for the next solve
+    // Send the values to the worker; while it works, keep only the latest values for the next solve
     const solve = () => {
       if (busy) {
         pending = true;
@@ -434,10 +471,30 @@
       worker.postMessage({ type: "solve", values: current });
     };
 
-    const onResult = ({ time, nodes, field, layout }, values) => {
-      solution = { nodes, field, layout, values };
+    // Draw the coarse field while something moves, and the full one once it rests
+    const settleSoon = () => {
+      moving = true;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        moving = false;
+        render();
+      }, 150);
+    };
+
+    // A new value from a slider or the hole: show it, write it into the code, and solve again
+    const changed = () => {
+      const current = values();
+      showValues(current);
+      updateCode(current);
+      settleSoon();
+      solve();
+    };
+
+    const onResult = ({ meshTime, solveTime, nodes, z, meshLines }, values) => {
+      solution = { z, meshLines, values };
       render();
-      status.textContent = `Solved in ${time < 10 ? time.toFixed(1) : Math.round(time)} ms · ${nodes.nodesXCoordinates.length} nodes · FEAScript ${version}`;
+      const time = meshTime + solveTime;
+      status.textContent = `Meshed and solved in ${time < 10 ? time.toFixed(1) : Math.round(time)} ms · ${nodes} nodes · FEAScript ${version}`;
       // Let the browser paint before the next solve
       requestAnimationFrame(() => {
         busy = false;
@@ -446,6 +503,62 @@
           solve();
         }
       });
+    };
+
+    // Drag the hole: the handle follows the pointer at once, and the field follows as fast as the worker solves
+    const toPlot = (event) => {
+      const full = plotDiv._fullLayout;
+      const svgBox = plotDiv.querySelector(".main-svg").getBoundingClientRect();
+      return {
+        x: full.xaxis.p2l(event.clientX - svgBox.left - full.xaxis._offset),
+        y: full.yaxis.p2l(event.clientY - svgBox.top - full.yaxis._offset),
+      };
+    };
+    let grab = null;
+    handle.addEventListener("pointerdown", (event) => {
+      if (handle.disabled || !plotDiv._fullLayout) return;
+      const point = toPlot(event);
+      grab = { dx: hole.x - point.x, dy: hole.y - point.y };
+      handle.setPointerCapture(event.pointerId);
+      handle.classList.add("is-dragging", "is-moved");
+      event.preventDefault();
+    });
+    handle.addEventListener("pointermove", (event) => {
+      if (!grab) return;
+      const point = toPlot(event);
+      hole.x = point.x + grab.dx;
+      hole.y = point.y + grab.dy;
+      keepHoleInside();
+      placeHandle();
+      changed();
+    });
+    const release = () => {
+      grab = null;
+      handle.classList.remove("is-dragging");
+    };
+    handle.addEventListener("pointerup", release);
+    handle.addEventListener("pointercancel", release);
+    // Or move it with the arrow keys: 0.05 m a step, 0.2 m with Shift
+    handle.addEventListener("keydown", (event) => {
+      const step = event.shiftKey ? 0.2 : 0.05;
+      const move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[event.key];
+      if (!move) return;
+      event.preventDefault();
+      hole.x += move[0];
+      hole.y += move[1];
+      keepHoleInside();
+      handle.classList.add("is-moved");
+      placeHandle();
+      changed();
+    });
+
+    const fail = (error) => {
+      console.error("Live example:", error);
+      worker?.terminate();
+      live.classList.add("is-failed");
+      handle.hidden = true;
+      plotDiv.innerHTML = '<p class="qs-wait">The live result could not be loaded. Run the code on CodePen.</p>';
+      status.textContent = "";
     };
 
     const loadScript = (src) =>
@@ -457,26 +570,12 @@
         document.head.appendChild(script);
       });
 
-    const fail = (error) => {
-      console.error("Live example:", error);
-      worker?.terminate();
-      live.classList.add("is-failed");
-      plotDiv.innerHTML = '<p class="qs-wait">The live result could not be loaded. Run the code on CodePen.</p>';
-      status.textContent = "";
-    };
-
     const start = async () => {
       status.textContent = "Loading FEAScript…";
       try {
-        const [meshText] = await Promise.all([
-          fetch("tutorials/rect_with_hole_quad_quadratic.msh").then((response) => {
-            if (!response.ok) throw new Error(`Mesh file: ${response.status}`);
-            return response.text();
-          }),
-          window.Plotly
-            ? null
-            : loadScript("https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"),
-        ]);
+        await (window.Plotly
+          ? null
+          : loadScript("https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"));
         worker = new Worker("qs-worker.js", { type: "module" });
         await new Promise((resolve, reject) => {
           // Before the worker is ready a failure stops the start; after it, it replaces the plot with the message
@@ -487,17 +586,18 @@
             if (data.type === "ready") {
               ready = true;
               version = data.version;
-              meshLines = data.meshLines;
+              const { W, H, NX, NY } = data.grid;
+              grid = {
+                W,
+                H,
+                x: Array.from({ length: NX }, (_, i) => (i * W) / (NX - 1)),
+                y: Array.from({ length: NY }, (_, j) => (j * H) / (NY - 1)),
+              };
               resolve();
             } else if (data.type === "result") onResult(data, sent.shift());
             else failed(new Error(data.message));
           };
-          worker.postMessage({
-            type: "init",
-            coreUrl: "https://core.feascript.com/dist/feascript.esm.js",
-            meshText,
-            hkSteps,
-          });
+          worker.postMessage({ type: "init", coreUrl: "https://core.feascript.com/dist/feascript.esm.js" });
         });
         meshButton.disabled = false;
         meshButton.addEventListener("click", () => {
@@ -506,23 +606,19 @@
           meshButton.textContent = showMesh ? "Hide mesh" : "Show mesh";
           render();
         });
-        Object.values(inputs).forEach((input) => {
+        handle.disabled = false;
+        Object.entries(inputs).forEach(([name, input]) => {
           input.disabled = false;
           input.addEventListener("input", () => {
-            const current = values();
-            showValues(current);
-            updateCode(current);
-            // Draw the full field once the slider rests
-            moving = true;
-            clearTimeout(settleTimer);
-            settleTimer = setTimeout(() => {
-              moving = false;
-              render();
-            }, 150);
-            solve();
+            if (name === "r") {
+              hole.r = Number(input.value);
+              keepHoleInside();
+              placeHandle();
+            }
+            changed();
           });
         });
-        live.classList.add("is-live");
+        live.closest(".qs-window").classList.add("is-live");
         solve();
       } catch (error) {
         fail(error);

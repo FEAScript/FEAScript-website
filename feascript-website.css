@@ -958,8 +958,11 @@ h2 .accent {
   font-weight: 400;
 }
 
-.callout h3 .accent {
-  white-space: nowrap;
+/* Keep the accent on one line where it fits; on a phone it wraps rather than run off the edge */
+@media (min-width: 640px) {
+  .callout h3 .accent {
+    white-space: nowrap;
+  }
 }
 
 .cell-pad.callout .desc {
@@ -1222,9 +1225,87 @@ h2 .accent {
 
 .section-head p {
   max-width: 40rem;
+  text-wrap: pretty;
   margin-top: 1.25rem;
   font-size: 1.125rem;
   color: var(--muted);
+}
+
+/* A section heading with a panel beside it (an action for the section: the llms.txt link, the test command, the
+   contact address), on a wide screen; below it on a narrow one */
+.section-head-split {
+  display: grid;
+  gap: 2rem;
+}
+
+.head-panel {
+  align-self: start;
+  max-width: 44rem;
+  padding: 1.25rem;
+}
+
+.head-panel h3 {
+  margin-top: 0.9rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-strong);
+}
+
+.head-panel h3 .accent {
+  white-space: normal;
+}
+
+.section-head .head-panel p:not(.callout-tag) {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.head-panel p code {
+  white-space: nowrap;
+}
+
+/* Over the larger text of .section-head p */
+.section-head .head-panel .callout-tag {
+  display: inline-block;
+  margin-top: 0;
+  font-size: 0.75rem;
+  color: var(--gold-ink);
+}
+
+/* The compact command of narrow phones, so the whole command fits beside Copy in the panel */
+.head-panel .cmd {
+  display: flex;
+  align-self: stretch;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-left: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.head-panel .cmd code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.head-panel .cmd .cmd-prompt,
+.head-panel .cmd .cmd-copy svg {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .section-head-split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  /* Smaller than the other section headings, so the first line still fits beside the panel */
+  .section-head-split h2 {
+    font-size: clamp(1.875rem, 2.9vw, 2.625rem);
+  }
 }
 
 @media (min-width: 768px) {
@@ -1424,7 +1505,7 @@ h2 .accent {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
-  align-items: center;
+  align-items: start;
 }
 
 @media (min-width: 1024px) {
@@ -1452,6 +1533,37 @@ h2 .accent {
 
 .qs-intro .desc {
   color: var(--muted);
+}
+
+/* Things to try with the live example, under its description */
+.qs-try {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.qs-try ul {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.qs-try li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.qs-try li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
 }
 
 /* The window follows the page theme; only its code is dark, as all code on the site is */
@@ -1510,8 +1622,40 @@ h2 .accent {
   outline-offset: -2px;
 }
 
+/* The dot shows the solver is running in this page, beside its status */
+.qs-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.qs-dot:has(+ .qs-status:empty) {
+  visibility: hidden;
+}
+
+.qs-window.is-live .qs-dot {
+  background: var(--phys-structure);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--phys-structure) 60%, transparent);
+  animation: qs-pulse 2s ease-out infinite;
+}
+
+@keyframes qs-pulse {
+  to {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qs-window.is-live .qs-dot {
+    animation: none;
+  }
+}
+
 .qs-status {
-  margin: 0 0.4rem 0 auto;
+  margin: 0 0.4rem 0 -0.4rem;
   font-size: 0.75rem;
   color: var(--faint);
 }
@@ -1569,17 +1713,14 @@ h2 .accent {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.25rem 0.25rem 0.25rem 0.6rem;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(6px);
 }
 
 .qs-toggle {
   padding: 0.2rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 6px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(6px);
   font-size: 0.75rem;
   color: var(--muted);
   white-space: nowrap;
@@ -1600,31 +1741,6 @@ h2 .accent {
 
 .qs-toggle:disabled {
   opacity: 0.4;
-}
-
-.qs-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--faint);
-}
-
-.qs-live.is-live .qs-dot {
-  background: var(--phys-structure);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--phys-structure) 60%, transparent);
-  animation: qs-pulse 2s ease-out infinite;
-}
-
-@keyframes qs-pulse {
-  to {
-    box-shadow: 0 0 0 7px transparent;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .qs-live.is-live .qs-dot {
-    animation: none;
-  }
 }
 
 .qs-plot {
@@ -1663,17 +1779,103 @@ h2 .accent {
   backdrop-filter: blur(6px);
 }
 
-/* Wide enough: the three sliders side by side, in one bar */
+/* Wide enough: the four sliders two by two, and in one bar when there is room */
 @container (min-width: 560px) {
   .qs-controls {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
     margin: 0 0.75rem 0.75rem;
   }
 
-  /* Names on two lines keep the three sliders level */
+  /* Names on two lines keep the sliders level */
   .qs-name {
     min-height: 2.4em;
+  }
+}
+
+@container (min-width: 820px) {
+  .qs-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The handle over the hole: drag it, or move it with the arrow keys. A gold ring pulses until the hole first
+   moves; "Drag me" stays, as nothing else shows the hole can move */
+.qs-hole {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  transition: color 0.15s;
+}
+
+.qs-hole[hidden] {
+  display: none;
+}
+
+.qs-hole:hover,
+.qs-hole.is-dragging {
+  color: var(--ink-strong);
+}
+
+.qs-hole.is-dragging {
+  cursor: grabbing;
+}
+
+.qs-hole:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.qs-hole.is-small .qs-hole-tip {
+  display: none;
+}
+
+.qs-hole-tip {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.qs-hole::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: qs-hole-pulse 2.4s ease-out infinite;
+}
+
+.qs-hole.is-moved::after {
+  display: none;
+}
+
+@keyframes qs-hole-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qs-hole::after {
+    animation: none;
+    opacity: 0.6;
   }
 }
 
@@ -3147,10 +3349,6 @@ html[data-theme="dark"] .nf-tri .tri-feet {
   margin: 1.5rem 0 0;
   font-size: 0.9375rem;
   line-height: 1.6;
-}
-
-.nf-more a {
-  color: var(--gold-ink);
 }
 
 @media (max-width: 700px) {

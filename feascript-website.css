@@ -1997,20 +1997,50 @@ h2 .accent {
   color: var(--phys, var(--gold-ink));
 }
 
-/* A physics in the list shows its icon, tinted in its colour, as on the tutorial cards */
-.feature-list li[data-physics] {
+/* A physics in the list shows its icon, tinted in its colour, as on the tutorial cards; a feature shows its icon in
+   the gold of the bullets */
+.feature-list li[data-physics],
+.feature-list li[data-feature] {
   padding-left: 1.6rem;
 }
 
-.feature-list li[data-physics]::before {
+.feature-list li[data-physics]::before,
+.feature-list li[data-feature]::before {
   content: "";
   top: 0.45em;
   width: 1.05rem;
   height: 1.05rem;
-  background: var(--phys);
-  -webkit-mask: var(--phys-icon) center / contain no-repeat;
-  mask: var(--phys-icon) center / contain no-repeat;
+  background: var(--phys, var(--gold-ink));
+  -webkit-mask: var(--feature-icon, var(--phys-icon)) center / contain no-repeat;
+  mask: var(--feature-icon, var(--phys-icon)) center / contain no-repeat;
 }
+
+/* Icons of the features on the home page, from the FEAScript tiles (assets/feascript-<feature>.svg, without the tile
+   background), drawn as a mask as the physics icons are */
+[data-feature="mesh"] {
+  --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 72 368 368'%3E%3Cg fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='112' y='112' width='288' height='288' rx='32'/%3E%3Cpath d='M 208 112 L 208 400'/%3E%3Cpath d='M 304 112 L 304 400'/%3E%3Cpath d='M 112 208 L 400 208'/%3E%3Cpath d='M 112 304 L 400 304'/%3E%3Cg fill='%23000' stroke='none'%3E%3Ccircle cx='208' cy='208' r='40'/%3E%3Ccircle cx='304' cy='208' r='40'/%3E%3Ccircle cx='208' cy='304' r='40'/%3E%3Ccircle cx='304' cy='304' r='40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-feature="mesh-import"] {
+  --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 72 368 368'%3E%3Cg fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 160 232 L 160 128 A 32 32 0 0 1 192 96 L 296 96 L 400 200 L 400 384 A 32 32 0 0 1 368 416 L 192 416 A 32 32 0 0 1 160 384 L 160 352'/%3E%3Cpath d='M 296 96 L 296 176 A 24 24 0 0 0 320 200 L 400 200'/%3E%3Cpath d='M 96 292 L 280 292'/%3E%3Cpath d='M 224 236 L 280 292 L 224 348'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-feature="solver"] {
+  --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 72 368 368'%3E%3Cg fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 368 168 L 368 136 A 24 24 0 0 0 344 112 L 152 112 L 264 256 L 152 400 L 344 400 A 24 24 0 0 0 368 376 L 368 344'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-feature="newton-raphson"] {
+  --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 72 368 368'%3E%3Cg fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 332 124 A 152 152 0 1 1 180 124'/%3E%3Cpath d='M 117 113 L 180 124 L 158 184'/%3E%3Ccircle cx='256' cy='256' r='44' fill='%23000' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-feature="web-worker"] {
+  --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 72 368 368'%3E%3Cg fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='152' y='152' width='208' height='208' rx='28'/%3E%3Crect x='216' y='216' width='80' height='80' rx='8' fill='%23000' stroke='none'/%3E%3Cpath d='M 208 96 L 208 152 M 304 96 L 304 152 M 208 360 L 208 416 M 304 360 L 304 416'/%3E%3Cpath d='M 96 208 L 152 208 M 96 304 L 152 304 M 360 208 L 416 208 M 360 304 L 416 304'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-feature="visualization"] {
+  --feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 72 368 368'%3E%3Cg fill='none' stroke='%23000' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M 112 96 L 112 368 A 32 32 0 0 0 144 400 L 416 400'/%3E%3Cpath d='M 184 320 L 248 240 L 312 288 L 392 176'/%3E%3Cg fill='%23000' stroke='none'%3E%3Ccircle cx='184' cy='320' r='26'/%3E%3Ccircle cx='248' cy='240' r='26'/%3E%3Ccircle cx='312' cy='288' r='26'/%3E%3Ccircle cx='392' cy='176' r='26'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
 
 .feature-list ul {
   margin-top: 0.1rem;

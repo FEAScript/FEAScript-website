@@ -692,13 +692,13 @@ console.log(`Temperature from ${Math.min(...temperatures).toFixed(1)} to ${Math.
             <article class="cell cell-pad" data-reveal>
               <h3>Geometry and meshing</h3>
               <ul class="feature-list">
-                <li>
+                <li data-feature="mesh">
                   Built-in mesh generation with named boundaries for lines, rectangles and polygons
                   with holes (quadrilateral or triangular elements; triangulation built on
                   <a href="https://github.com/mapbox/delaunator">Delaunator</a> and
                   <a href="https://github.com/kninnug/Constrainautor">Constrainautor</a>)
                 </li>
-                <li>
+                <li data-feature="mesh-import">
                   Unstructured mesh import from <a href="https://gmsh.info/">Gmsh</a> (<code>.msh</code> file
                   format) with quadrilateral and triangular elements (linear and quadratic)
                 </li>
@@ -708,7 +708,7 @@ console.log(`Temperature from ${Math.min(...temperatures).toFixed(1)} to ${Math.
             <article class="cell cell-pad cell-tall" data-reveal>
               <h3>Numerical methods</h3>
               <ul class="feature-list">
-                <li>
+                <li data-feature="solver">
                   Linear system solvers:
                   <ul>
                     <li>Frontal</li>
@@ -716,21 +716,21 @@ console.log(`Temperature from ${Math.min(...temperatures).toFixed(1)} to ${Math.
                     <li>LU (via <a href="https://mathjs.org/">math.js</a>)</li>
                   </ul>
                 </li>
-                <li>Newton–Raphson method for nonlinear systems</li>
+                <li data-feature="newton-raphson">Newton–Raphson method for nonlinear systems</li>
               </ul>
             </article>
 
             <article class="cell cell-pad" data-reveal>
               <h3>Performance and parallelization</h3>
               <ul class="feature-list">
-                <li>Web worker support for multi-threaded computation</li>
+                <li data-feature="web-worker">Web worker support for multi-threaded computation</li>
               </ul>
             </article>
 
             <article class="cell cell-pad" data-reveal>
               <h3>Visualization and post-processing</h3>
               <ul class="feature-list">
-                <li>
+                <li data-feature="visualization">
                   Interactive rendering with <a href="https://kitware.github.io/vtk-js/">vtk.js</a> and
                   <a href="https://plotly.com/javascript/">Plotly</a>
                 </li>

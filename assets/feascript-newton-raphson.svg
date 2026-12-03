@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="FEAScript Newton-Raphson">
+  <title>FEAScript Newton-Raphson</title>
+  <rect width="512" height="512" fill="#4d4d4d"/>
+  <g fill="none" stroke="#d4aa00" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 332 124 A 152 152 0 1 1 180 124"/>
+    <path d="M 117 113 L 180 124 L 158 184"/>
+    <circle cx="256" cy="256" r="44" fill="#d4aa00" stroke="none"/>
+  </g>
+</svg>

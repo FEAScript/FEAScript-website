@@ -245,7 +245,8 @@
     const meshButton = document.getElementById("qs-mesh");
     const hole = { x: 2, y: 1, r: Number(inputs.r.value) }; // Where the hole is now: it moves with the pointer
     const WALL = 0.1; // The least fin left around the hole, in m
-    const baseCode = codeBlock.textContent;
+    // The code of the Browser and Node.js tabs, as written in the page: the values are written into it at each change
+    const codeBlocks = [codeBlock, nodeBlock].filter(Boolean).map((block) => ({ block, base: block.textContent }));
     let worker = null; // Meshes, solves and samples the example off the main thread (qs-worker.js)
     let version = "";
     let grid = null; // The plot grid of the worker: the fin size and the number of points along x and y
@@ -276,26 +277,27 @@
 
     const holeLine = /const hole = \{ x: [-\d.]+, y: [-\d.]+, r: [-\d.]+ \}/;
 
-    // Write the values into the code, keeping the comments of the boundary conditions aligned
+    // Write the values into the code of both tabs, keeping the comments of the boundary conditions aligned
     const updateCode = ({ temp, hk, ext, hole: { x, y, r } }) => {
-      const lines = baseCode.split("\n").map((line) => {
-        if (holeLine.test(line)) return line.replace(holeLine, `const hole = { x: ${x}, y: ${y}, r: ${r} }`);
-        if (!line.includes("addBoundaryCondition")) return line;
-        const comment = line.indexOf("//");
-        const code = line
-          .slice(0, comment)
-          .trimEnd()
-          .replace(/temperature: [-\d.]+/, `temperature: ${temp}`)
-          .replace(/h: [-\d.]+, ambientTemperature: [-\d.]+/, `h: ${hk}, ambientTemperature: ${ext}`);
-        return code.padEnd(comment - 1) + " " + line.slice(comment);
+      codeBlocks.forEach(({ block, base }) => {
+        const lines = base.split("\n").map((line) => {
+          if (holeLine.test(line)) return line.replace(holeLine, `const hole = { x: ${x}, y: ${y}, r: ${r} }`);
+          if (!line.includes("addBoundaryCondition")) return line;
+          const comment = line.indexOf("//");
+          const code = (comment < 0 ? line : line.slice(0, comment))
+            .trimEnd()
+            .replace(/temperature: [-\d.]+/, `temperature: ${temp}`)
+            .replace(/h: [-\d.]+, ambientTemperature: [-\d.]+/, `h: ${hk}, ambientTemperature: ${ext}`);
+          return comment < 0 ? code : code.padEnd(comment - 1) + " " + line.slice(comment);
+        });
+        block.textContent = lines.join("\n");
+        highlight(block);
+        markValues(block);
       });
-      codeBlock.textContent = lines.join("\n");
-      highlight(codeBlock);
-      markValues();
     };
 
     // Mark the numbers the sliders and the hole set, and scroll the code to them
-    const markValues = () => {
+    const markValues = (codeBlock) => {
       const text = codeBlock.textContent;
       const starts = new Set();
       const mark = (pattern, group) => {

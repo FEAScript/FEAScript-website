@@ -110,15 +110,26 @@
   }
 
   // Copy text to the clipboard on click, then show "Copied" on the button for 2 s
+  // getText may return a promise (a file still to fetch): the clipboard is then given the promise itself, which
+  // Safari needs to accept a copy that finishes after the click
+  const writeClipboard = (text) => {
+    if (typeof text === "string") return navigator.clipboard.writeText(text);
+    if (window.ClipboardItem) {
+      const blob = text.then((value) => new Blob([value], { type: "text/plain" }));
+      return navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+    }
+    return text.then((value) => navigator.clipboard.writeText(value));
+  };
   const copyOnClick = (button, getText) => {
+    const label = button.querySelector("span");
+    const idle = label.textContent;
     button.addEventListener("click", () => {
-      navigator.clipboard.writeText(getText()).then(() => {
-        const label = button.querySelector("span");
+      writeClipboard(getText()).then(() => {
         button.classList.add("copied");
         label.textContent = "Copied";
         setTimeout(() => {
           button.classList.remove("copied");
-          label.textContent = "Copy";
+          label.textContent = idle;
         }, 2000);
       });
     });
@@ -129,8 +140,18 @@
     '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 
   // Copy buttons that carry their text in data-copy
-  document.querySelectorAll("[data-copy]").forEach((button) => {
+  document.querySelectorAll("[data-copy]:not([data-copy-file])").forEach((button) => {
     copyOnClick(button, () => button.dataset.copy);
+  });
+
+  // Copy buttons that copy a whole file, named in data-copy-file (llms.txt); if it cannot be fetched they copy
+  // data-copy, its address
+  document.querySelectorAll("[data-copy-file]").forEach((button) => {
+    copyOnClick(button, () =>
+      fetch(button.dataset.copyFile)
+        .then((response) => (response.ok ? response.text() : Promise.reject(new Error(response.status))))
+        .catch(() => button.dataset.copy),
+    );
   });
 
   // Copy buttons that copy the text of another element, named in data-copy-target

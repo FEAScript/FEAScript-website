@@ -1284,6 +1284,17 @@ h2 .accent {
   font-size: 0.8125rem;
 }
 
+.cmd code a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(230, 227, 218, 0.35);
+  text-underline-offset: 3px;
+}
+
+.cmd code a:hover {
+  text-decoration-color: currentColor;
+}
+
 .head-panel .cmd code {
   flex: 1;
   min-width: 0;

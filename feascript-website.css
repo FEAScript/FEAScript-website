@@ -1065,6 +1065,15 @@ h2 .accent {
   .cmd-ai .cmd-prompt {
     display: none;
   }
+
+  /* An arrow link (lab.feascript.com) has room for its arrow; the same space on both sides */
+  .cmd-ai.cmd-link {
+    padding-right: 0.75rem;
+  }
+
+  .cmd-ai.cmd-link .cmd-prompt {
+    display: inline;
+  }
 }
 
 .cmd-copy {

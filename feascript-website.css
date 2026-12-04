@@ -9,6 +9,22 @@
  * ════════════════════════════════════════════════════════════════
  */
 
+/* Fonts, self-hosted (SIL Open Font License 1.1; licences in the fonts folder) */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("assets/fonts/roboto.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("assets/fonts/roboto-mono.woff2") format("woff2");
+}
+
 :where(html:not(.site)) * {
   margin: 0;
   padding: 0;

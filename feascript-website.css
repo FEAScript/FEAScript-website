@@ -25,6 +25,11 @@
   src: url("assets/fonts/roboto-mono.woff2") format("woff2");
 }
 
+/* Plotly writes its own font (Open Sans) on each text: use the site's font in plots too */
+.js-plotly-plot .plotly text {
+  font-family: "Roboto", sans-serif !important;
+}
+
 :where(html:not(.site)) * {
   margin: 0;
   padding: 0;

@@ -759,7 +759,9 @@ console.log(`Temperature from ${Math.min(...temperatures).toFixed(1)} to ${Math.
                 FEAScript is checked in three ways: against values published for standard problems (NAFEMS T4:
                 <strong>18.26 °C</strong>, target 18.3 °C), against exact solutions (<strong>exact</strong> at the
                 nodes, to about 15 digits), and against other finite element software on the same meshes
-                (<strong>11 digits</strong> the same, node by node, up to 51,681 nodes). The
+                (<a class="link" href="https://github.com/kinnala/scikit-fem">scikit-fem</a> and
+                <a class="link" href="https://www.elmerfem.org/">Elmer</a>: <strong>11 digits</strong> the same, node by
+                node, up to 51,681 nodes). The
                 <a class="link" href="https://docs.feascript.com/verification/overview">docs list every case</a> with
                 the test that produces it, so you can check it and run it yourself.
               </p>

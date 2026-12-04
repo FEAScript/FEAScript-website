@@ -1266,6 +1266,13 @@ h2 .accent {
   color: var(--muted);
 }
 
+/* A small grey note under the heading's paragraph (the disclaimer of the Verification section) */
+.section-head p.head-note {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  color: var(--faint);
+}
+
 /* A section heading with a panel beside it (an action for the section: the llms.txt link, the test command, the
    contact address), on a wide screen; below it on a narrow one */
 .section-head-split {
@@ -2325,59 +2332,6 @@ html[data-theme="dark"] .case-study-logo .logo-dark {
     gap: 3rem;
   }
 
-}
-
-/* Verification cards (home page): one checked number, what it is compared with, then the source */
-.verify-value {
-  margin: 1.25rem 0 0.25rem;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 300;
-  line-height: 1.1;
-  color: var(--gold-ink);
-}
-
-.verify-ref {
-  margin: 0 0 1rem;
-}
-
-/* Case list: one row per checked case, result right-aligned in mono */
-.verify-list {
-  align-self: stretch;
-  margin: 0 0 1rem;
-  border-top: 1px solid var(--line);
-}
-
-.verify-list > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.verify-list dt {
-  font-size: 0.9375rem;
-}
-
-/* Small, faint note after a case name, e.g. what a value is measured against */
-.verify-qualifier {
-  display: block;
-  font-size: 0.8125rem;
-  color: var(--faint);
-}
-
-.verify-list dd {
-  margin: 0;
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--gold-ink);
-}
-
-.verify-link {
-  margin: 0;
-  font-size: 0.9375rem;
 }
 
 /* Indented like the card text, since the section frame has no padding of its own */

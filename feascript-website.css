@@ -900,8 +900,10 @@ h2 .accent {
   margin-top: 0;
 }
 
-/* As tall as the npm block, whose Copy button sets its height */
-.cmd-link {
+/* As tall as the npm block, whose Copy button sets its height; the same space on both sides (.cmd.cmd-link, so the
+   padding of .cmd further down does not win), and centred when it is stretched on a phone */
+.cmd.cmd-link {
+  justify-content: center;
   min-height: 2.95rem;
   padding-right: 1rem;
   text-decoration: none;
@@ -926,6 +928,13 @@ h2 .accent {
 
   .hero-actions .cmd-copy {
     margin-left: auto;
+  }
+
+  /* A little less space around the arrow block, so its text stays on one line */
+  .hero-actions .cmd.cmd-link {
+    gap: 0.5rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
 }
 
@@ -1232,7 +1241,7 @@ h2 .accent {
 }
 
 .section-head {
-  padding: 1.5rem 1.5rem 3.5rem;
+  padding: 1.5rem 1.5rem 2.5rem;
 }
 
 .section-head h2 {
@@ -1351,7 +1360,7 @@ h2 .accent {
   }
 
   .section-head {
-    padding: 2rem 2.5rem 5rem;
+    padding: 2rem 2.5rem 3.5rem;
   }
 }
 

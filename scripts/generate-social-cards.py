@@ -80,7 +80,6 @@ TEMPLATE = """<!doctype html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link href="{root}/feascript-website.css" rel="stylesheet">
 <style>
   html, body {{ margin: 0; width: 1200px; height: 630px; overflow: hidden; }}

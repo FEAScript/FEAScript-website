@@ -304,7 +304,7 @@
       FEAScriptModel,
       plotSolution,
       version,
-    } from "https://core.feascript.com/dist/feascript.esm.js";
+    } from "https://cdn.jsdelivr.net/gh/FEAScript/FEAScript-core@0.4.3/dist/feascript.esm.js";
 
     window.addEventListener("DOMContentLoaded", () =&gt; {
       console.log("FEAScript version:", version);
@@ -438,7 +438,7 @@
               add <code>await</code> to each call:
             </p>
             <pre class="prettyprint">
-import { FEAScriptWorker, plotSolution } from "https://core.feascript.com/src/index.js";
+import { FEAScriptWorker, plotSolution } from "https://cdn.jsdelivr.net/gh/FEAScript/FEAScript-core@0.4.3/src/index.js";
 
 const model = new FEAScriptWorker();
 await model.ping(); // Wait until the worker is ready
@@ -465,8 +465,8 @@ model.terminate();</pre
                 FEAScriptModel,
                 plotSolution,
                 version,
-              } from "https://core.feascript.com/dist/feascript.esm.js";
-              // } from "https://core.feascript.com/src/index.js";
+              } from "https://cdn.jsdelivr.net/gh/FEAScript/FEAScript-core@0.4.3/dist/feascript.esm.js";
+              // } from "https://cdn.jsdelivr.net/gh/FEAScript/FEAScript-core@0.4.3/src/index.js";
               // Import FEAScript library from a local directory
               // } from "../../FEAScript-core/dist/feascript.esm.js";
               // } from "../../FEAScript-core/src/index.js";

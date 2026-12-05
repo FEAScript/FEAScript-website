@@ -620,7 +620,7 @@
             } else if (data.type === "result") onResult(data, sent.shift());
             else failed(new Error(data.message));
           };
-          worker.postMessage({ type: "init", coreUrl: "https://core.feascript.com/dist/feascript.esm.js" });
+          worker.postMessage({ type: "init", coreUrl: "https://cdn.jsdelivr.net/gh/FEAScript/FEAScript-core@0.4.3/dist/feascript.esm.js" });
         });
         meshButton.disabled = false;
         meshButton.addEventListener("click", () => {

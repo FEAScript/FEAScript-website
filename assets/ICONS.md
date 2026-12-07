@@ -50,6 +50,11 @@ to a page.
 
 On the home page, the feature list takes a topic tile with `data-feature="<name>"` (`feascript-website.css`).
 
+A README takes the tile of the topic it belongs to: FEAScript-benchmark takes `feascript-verification` (benchmarks
+are covered on the Verification page), its benchmark folders and the test folders of FEAScript-core take their
+physics tile, and `tests/meshes` takes `feascript-mesh`. Any other repository takes `feascript-logo`,
+except FEAScript-studio and FEAScript-Scribbler-examples, which have logos of their own.
+
 Studio also has four block logos of its own, kept only in `app/public/blocks/`: `app`, `domain`, `inputs` and
 `text`. They follow the same drawing rules.
 

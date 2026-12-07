@@ -1,0 +1,325 @@
+<!doctype html>
+
+<!--
+ * ════════════════════════════════════════════════════════════════
+ *  FEAScript Website
+ *  Finite Element Simulation in JavaScript
+ *  https://feascript.com
+ *  CC BY 4.0 License © 2023–2026 FEAScript
+ * ════════════════════════════════════════════════════════════════
+-->
+
+<!-- A test page for the WebGPU Jacobi solver of the 0.5.0 development build. It is not linked from the site
+     and not in the sitemap. -->
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>WebGPU Jacobi timing, 0.5.0 development build · FEAScript</title>
+    <style>
+      :root {
+        --bg: #fdfaf2;
+        --bg-sunken: #f6efd9;
+        --ink: #333333;
+        --ink-strong: #1d1d1d;
+        --muted: #5c5c5c;
+        --gold-ink: #8f7200;
+        --heat: #c8003f;
+        --line: #e4dcc4;
+      }
+      html[data-theme="dark"] {
+        --bg: #181818;
+        --bg-sunken: #222222;
+        --ink: #e6e3da;
+        --ink-strong: #ffffff;
+        --muted: #a9a69c;
+        --gold-ink: #e6c230;
+        --heat: #ff5c8d;
+        --line: #333333;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.55 Roboto, system-ui, sans-serif;
+      }
+      main {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+      h1 {
+        font-weight: 300;
+        color: var(--ink-strong);
+        margin: 0.25rem 0 1rem;
+      }
+      h1 .accent {
+        color: var(--gold-ink);
+      }
+      .eyebrow,
+      code,
+      td,
+      th,
+      .mono {
+        font-family: "Roboto Mono", ui-monospace, monospace;
+        font-size: 0.9rem;
+      }
+      .eyebrow {
+        color: var(--gold-ink);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      fieldset {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0.75rem 1rem;
+        margin: 1.25rem 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        align-items: center;
+      }
+      input[type="number"] {
+        width: 7rem;
+      }
+      button {
+        font: inherit;
+        padding: 0.4rem 1rem;
+        border-radius: 4px;
+        border: 1px solid var(--ink-strong);
+        background: var(--ink-strong);
+        color: var(--bg);
+        cursor: pointer;
+      }
+      button.outline {
+        background: transparent;
+        color: var(--ink-strong);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 1rem;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 0.35rem 0.6rem;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      th:first-child,
+      td:first-child,
+      th:nth-child(2),
+      td:nth-child(2) {
+        text-align: left;
+      }
+      .error {
+        color: var(--heat);
+        text-align: left;
+        white-space: normal;
+      }
+      pre {
+        background: #1d1d1d;
+        color: #e6e3da;
+        padding: 0.75rem 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">// jacobi-gpu, 0.5.0 development build</p>
+      <h1>WebGPU Jacobi <span class="accent">timing</span></h1>
+      <p>
+        This page solves one steady heat conduction problem on finer and finer meshes with three solvers and
+        compares their times: <code>frontal</code> (direct, CPU), <code>jacobi</code> (CPU) and
+        <code>jacobi-gpu</code> (WebGPU, wgblas). The problem is the unit square with linear quadrilaterals,
+        100 on the bottom edge and 0 on the other three. The frontal solution is the reference for the error.
+      </p>
+      <p class="muted">
+        FEAScript is loaded from <code>core.feascript.com/dev/0.5.0-rc/</code>, a build of the
+        <code>release/0.5.0-rc</code> branch: <span id="version" class="mono">loading…</span>.
+        GPU: <span id="gpu" class="mono">checking…</span>
+      </p>
+
+      <fieldset>
+        <span>Elements per side:</span>
+        <label><input type="checkbox" name="n" value="16" checked /> 16</label>
+        <label><input type="checkbox" name="n" value="32" checked /> 32</label>
+        <label><input type="checkbox" name="n" value="64" checked /> 64</label>
+        <label><input type="checkbox" name="n" value="128" /> 128</label>
+        <label>Tolerance <input id="tolerance" type="number" value="1e-8" step="any" /></label>
+        <label>Max. iterations <input id="maxIterations" type="number" value="200000" step="1000" /></label>
+        <button id="run" disabled>Run</button>
+        <button id="copy" class="outline" disabled>Copy results</button>
+      </fieldset>
+
+      <p id="status" class="muted">Loading FEAScript…</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Mesh</th>
+            <th>Solver</th>
+            <th>Unknowns</th>
+            <th>Iterations</th>
+            <th>Solve time (ms)</th>
+            <th>ms per iteration</th>
+            <th>Max. error</th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+
+      <p class="muted">
+        Solve time is <code>result.info.solveTime</code>: from the start of <code>solve()</code> or
+        <code>solveAsync()</code> to the result, so it includes meshing and assembly, and for
+        <code>jacobi-gpu</code> also starting the worker, getting the GPU device and uploading the matrix. The
+        CPU solvers block the page while they run.
+      </p>
+
+      <p>The code of each run:</p>
+      <pre><code>const model = new FEAScriptModel();
+model.setModelConfig("heatConduction", { solver: { method, maxIterations, tolerance } });
+model.setGeometry({ rectangle: [1, 1] });
+model.setMeshConfig({ elements: "quadrilaterals", elementOrder: "linear", divisions: [n, n] });
+model.addBoundaryCondition("bottom", { type: "constantTemperature", temperature: 100 });
+model.addBoundaryCondition("right", { type: "constantTemperature", temperature: 0 });
+model.addBoundaryCondition("top", { type: "constantTemperature", temperature: 0 });
+model.addBoundaryCondition("left", { type: "constantTemperature", temperature: 0 });
+const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve();</code></pre>
+    </main>
+
+    <script>
+      if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+    </script>
+    <script type="module">
+      import { FEAScriptModel, version } from "https://core.feascript.com/dev/0.5.0-rc/dist/feascript.esm.js";
+
+      const $ = (id) => document.getElementById(id);
+      const runButton = $("run");
+      const copyButton = $("copy");
+      const rows = []; // For "Copy results"
+      let gpuText = "none";
+
+      $("version").textContent = `version ${version}`;
+
+      // The GPU the browser gives, for the report
+      if (!navigator.gpu) {
+        $("gpu").textContent = gpuText = "WebGPU is not available in this browser";
+      } else {
+        const adapter = await navigator.gpu.requestAdapter();
+        const info = adapter?.info ?? {};
+        gpuText = adapter
+          ? [info.vendor, info.architecture, info.description].filter(Boolean).join(", ") || "available"
+          : "no adapter";
+        $("gpu").textContent = gpuText;
+      }
+
+      $("status").textContent = "Ready. Choose the meshes and press Run.";
+      runButton.disabled = false;
+
+      function buildModel(n, method, maxIterations, tolerance) {
+        const model = new FEAScriptModel();
+        model.setModelConfig("heatConduction", { solver: { method, maxIterations, tolerance } });
+        model.setGeometry({ rectangle: [1, 1] });
+        model.setMeshConfig({ elements: "quadrilaterals", elementOrder: "linear", divisions: [n, n] });
+        model.addBoundaryCondition("bottom", { type: "constantTemperature", temperature: 100 });
+        model.addBoundaryCondition("right", { type: "constantTemperature", temperature: 0 });
+        model.addBoundaryCondition("top", { type: "constantTemperature", temperature: 0 });
+        model.addBoundaryCondition("left", { type: "constantTemperature", temperature: 0 });
+        return model;
+      }
+
+      const format = (x, digits) => (x == null ? "–" : x.toFixed(digits));
+
+      function addRow(cells, error) {
+        const tr = document.createElement("tr");
+        const shown = error ? [...cells.slice(0, 3), error] : cells;
+        shown.forEach((text, i) => {
+          const td = document.createElement("td");
+          td.textContent = text;
+          if (error && i === 3) {
+            td.colSpan = 4;
+            td.className = "error";
+          }
+          tr.append(td);
+        });
+        $("results").append(tr);
+        rows.push(shown);
+      }
+
+      // Lets the page draw the last row before a CPU solve blocks it
+      const nextFrame = () => new Promise((resolve) => setTimeout(resolve, 30));
+
+      runButton.addEventListener("click", async () => {
+        const sizes = [...document.querySelectorAll('input[name="n"]:checked')].map((box) => Number(box.value));
+        const tolerance = Number($("tolerance").value);
+        const maxIterations = Number($("maxIterations").value);
+        runButton.disabled = copyButton.disabled = true;
+        $("results").replaceChildren();
+        rows.length = 0;
+
+        for (const n of sizes) {
+          let reference = null;
+          for (const method of ["frontal", "jacobi", "jacobi-gpu"]) {
+            const mesh = `${n} × ${n}`;
+            const unknowns = String((n + 1) * (n + 1));
+            $("status").textContent = `Solving ${mesh} with ${method}…`;
+            await nextFrame();
+            try {
+              const model = buildModel(n, method, maxIterations, tolerance);
+              const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve();
+              const { iterations, solveTime } = result.info;
+              const u = result.solutionVector;
+              if (method === "frontal") reference = u;
+              let maxError = null;
+              if (reference && method !== "frontal") {
+                maxError = 0;
+                for (let i = 0; i < u.length; i++) maxError = Math.max(maxError, Math.abs(u[i] - reference[i]));
+              }
+              addRow([
+                mesh,
+                method,
+                unknowns,
+                iterations == null ? "–" : String(iterations),
+                format(solveTime, 1),
+                iterations ? format(solveTime / iterations, 4) : "–",
+                maxError == null ? "–" : maxError.toExponential(1),
+              ]);
+            } catch (error) {
+              addRow([mesh, method, unknowns], `${error.code ?? error.name}: ${error.message}`);
+            }
+          }
+        }
+
+        $("status").textContent = "Done.";
+        runButton.disabled = copyButton.disabled = false;
+      });
+
+      // The results as a Markdown table, to paste into a message or an issue
+      copyButton.addEventListener("click", async () => {
+        const head = ["Mesh", "Solver", "Unknowns", "Iterations", "Solve time (ms)", "ms per iteration", "Max. error"];
+        const lines = [
+          `FEAScript ${version} (core.feascript.com/dev/0.5.0-rc), ${navigator.userAgent}`,
+          `GPU: ${gpuText}`,
+          "",
+          `| ${head.join(" | ")} |`,
+          `|${head.map(() => "---").join("|")}|`,
+          ...rows.map((cells) => `| ${cells.join(" | ")} |`),
+        ];
+        await navigator.clipboard.writeText(lines.join("\n"));
+        copyButton.textContent = "Copied";
+        setTimeout(() => (copyButton.textContent = "Copy results"), 1500);
+      });
+    </script>
+  </body>
+</html>

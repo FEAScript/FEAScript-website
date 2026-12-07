@@ -9,185 +9,237 @@
  * ════════════════════════════════════════════════════════════════
 -->
 
-<!-- A test page for the WebGPU Jacobi solver of the 0.5.0 development build. It is not linked from the site
-     and not in the sitemap. -->
-
-<html lang="en">
+<html lang="en" class="site">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
     <title>WebGPU Jacobi timing, 0.5.0 development build · FEAScript</title>
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta
+      name="description"
+      content="Times the frontal, Jacobi and WebGPU Jacobi solvers of the FEAScript 0.5.0 development build on finer and finer meshes."
+    />
+    <!-- A test page for contributors: not linked from the site, not in the sitemap -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width" />
+    <!-- Link to the CSS files -->
+    <script>
+      // Apply stored theme before first paint and enable JS-only styles
+      (function () {
+        var d = document.documentElement;
+        d.className += " js";
+        try {
+          var t = localStorage.getItem("feascript-theme");
+          if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+    <link href="../feascript-website.css" rel="stylesheet" type="text/css" />
     <style>
-      :root {
-        --bg: #fdfaf2;
-        --bg-sunken: #f6efd9;
-        --ink: #333333;
-        --ink-strong: #1d1d1d;
-        --muted: #5c5c5c;
-        --gold-ink: #8f7200;
-        --heat: #c8003f;
-        --line: #e4dcc4;
-      }
-      html[data-theme="dark"] {
-        --bg: #181818;
-        --bg-sunken: #222222;
-        --ink: #e6e3da;
-        --ink-strong: #ffffff;
-        --muted: #a9a69c;
-        --gold-ink: #e6c230;
-        --heat: #ff5c8d;
-        --line: #333333;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font: 16px/1.55 Roboto, system-ui, sans-serif;
-      }
-      main {
-        max-width: 60rem;
-        margin: 0 auto;
-        padding: 2.5rem 1.25rem 4rem;
-      }
-      h1 {
-        font-weight: 300;
-        color: var(--ink-strong);
-        margin: 0.25rem 0 1rem;
-      }
-      h1 .accent {
-        color: var(--gold-ink);
-      }
-      .eyebrow,
-      code,
-      td,
-      th,
-      .mono {
-        font-family: "Roboto Mono", ui-monospace, monospace;
-        font-size: 0.9rem;
-      }
-      .eyebrow {
-        color: var(--gold-ink);
-      }
-      .muted {
-        color: var(--muted);
-      }
-      fieldset {
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        padding: 0.75rem 1rem;
-        margin: 1.25rem 0;
+      .timing-controls {
         display: flex;
         flex-wrap: wrap;
         gap: 0.75rem 1.5rem;
         align-items: center;
+        margin: 1.5rem 0 1rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        background: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
       }
-      input[type="number"] {
+      .timing-controls label {
+        display: inline-flex;
+        gap: 0.4rem;
+        align-items: center;
+      }
+      .timing-controls input[type="number"] {
         width: 7rem;
-      }
-      button {
-        font: inherit;
-        padding: 0.4rem 1rem;
+        padding: 0.3rem 0.5rem;
+        border: 1px solid var(--line-strong);
         border-radius: 4px;
-        border: 1px solid var(--ink-strong);
-        background: var(--ink-strong);
-        color: var(--bg);
-        cursor: pointer;
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
       }
-      button.outline {
-        background: transparent;
-        color: var(--ink-strong);
+      .timing-controls .actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-left: auto;
       }
-      button:disabled {
-        opacity: 0.5;
-        cursor: default;
+      .timing-status {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        color: var(--muted);
       }
-      table {
-        border-collapse: collapse;
-        width: 100%;
-        margin-top: 1rem;
-      }
-      th,
-      td {
-        text-align: right;
-        padding: 0.35rem 0.6rem;
-        border-bottom: 1px solid var(--line);
-        white-space: nowrap;
-      }
-      th:first-child,
-      td:first-child,
-      th:nth-child(2),
-      td:nth-child(2) {
-        text-align: left;
-      }
-      .error {
-        color: var(--heat);
-        text-align: left;
+      .doc .mesh-table td.note {
+        color: var(--muted);
         white-space: normal;
       }
-      pre {
-        background: #1d1d1d;
-        color: #e6e3da;
-        padding: 0.75rem 1rem;
-        border-radius: 6px;
-        overflow-x: auto;
+      #no-webgpu[hidden] {
+        display: none;
       }
     </style>
+    <!-- Cloudflare Web Analytics (no cookies) -->
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "b688c1274c374e5a95647253cf19085e"}'
+    ></script>
   </head>
+
   <body>
-    <main>
-      <p class="eyebrow">// jacobi-gpu, 0.5.0 development build</p>
-      <h1>WebGPU Jacobi <span class="accent">timing</span></h1>
-      <p>
-        This page solves one steady heat conduction problem on finer and finer meshes with three solvers and
-        compares their times: <code>frontal</code> (direct, CPU), <code>jacobi</code> (CPU) and
-        <code>jacobi-gpu</code> (WebGPU, wgblas). The problem is the unit square with linear quadrilaterals,
-        100 on the bottom edge and 0 on the other three. The frontal solution is the reference for the error.
-      </p>
-      <p class="muted">
-        FEAScript is loaded from <code>core.feascript.com/dev/0.5.0-rc/</code>, a build of the
-        <code>release/0.5.0-rc</code> branch: <span id="version" class="mono">loading…</span>.
-        GPU: <span id="gpu" class="mono">checking…</span>
-      </p>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-      <fieldset>
-        <span>Elements per side:</span>
-        <label><input type="checkbox" name="n" value="16" checked /> 16</label>
-        <label><input type="checkbox" name="n" value="32" checked /> 32</label>
-        <label><input type="checkbox" name="n" value="64" checked /> 64</label>
-        <label><input type="checkbox" name="n" value="128" /> 128</label>
-        <label>Tolerance <input id="tolerance" type="number" value="1e-8" step="any" /></label>
-        <label>Max. iterations <input id="maxIterations" type="number" value="200000" step="1000" /></label>
-        <button id="run" disabled>Run</button>
-        <button id="copy" class="outline" disabled>Copy results</button>
-      </fieldset>
+    <header class="site-nav">
+      <div class="nav-inner">
+        <div class="nav-group">
+          <a class="nav-brand" href="../index.html">
+            <svg viewBox="14 79 242 242" overflow="visible" aria-hidden="true">
+              <polygon points="17,254 190,82 253,317" fill="#d4aa00" />
+              <g class="xmas-tree"><circle cx="168" cy="174" r="22" fill="#c8003f" /><circle cx="101" cy="228" r="22" fill="#0086d4" /><circle cx="188" cy="260" r="22" fill="#00a86b" /><polygon points="190,36 201,65 232,66 207,86 216,116 190,98 164,116 173,86 148,66 179,65" style="fill: var(--gold-ink, #8f7200)" /></g>
+            </svg>
+            <span
+              >FEAScrip<svg class="wm-t" viewBox="0 0 30 115" fill="none" stroke="currentColor">
+                <path stroke-width="5.9" d="M15 0V100A11.4 11.4 0 0 0 26.4 111.4H29.5" />
+                <path stroke-width="5.4" d="M0.4 16.9H29.6" /></svg
+            ></span>
+          </a>
+          <nav class="nav-links label" aria-label="Main">
+            <a class="nav-link" href="#problem"><span>Problem</span></a>
+            <a class="nav-link" href="#results"><span>Results</span></a>
+            <a class="nav-link" href="../tutorials/index.html"><span>All tutorials</span></a>
+            <a class="nav-link nav-link-out" href="https://docs.feascript.com" data-icon="documentation"><span>Documentation</span></a>
+            <a class="nav-link nav-link-out" href="../studio.html" data-icon="studio"><span>Studio</span></a>
+            <a class="nav-link nav-link-out nav-link-lab" href="https://lab.feascript.com/" data-icon="tris-lab"><span>Tri's Lab</span></a>
+          </nav>
+        </div>
 
-      <p id="status" class="muted">Loading FEAScript…</p>
+        <div class="nav-group">
+          <a
+            class="nav-icon nav-github"
+            href="https://github.com/FEAScript/FEAScript-core"
+            aria-label="FEAScript on GitHub"
+            title="FEAScript on GitHub"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              />
+            </svg>
+            <span id="github-stars" class="label"></span>
+          </a>
+          <button
+            id="theme-toggle"
+            class="nav-icon theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+              />
+            </svg>
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              />
+            </svg>
+          </button>
+          <a class="nav-cta" href="#maillist">Join mailing list</a>
+          <button
+            id="nav-burger"
+            class="nav-icon nav-burger"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile">
+        <a href="#problem">Problem</a>
+        <a href="#results">Results</a>
+        <a href="../tutorials/index.html">All tutorials</a>
+        <a class="nav-link-out" href="https://docs.feascript.com" data-icon="documentation">Documentation</a>
+        <a class="nav-link-out" href="../studio.html" data-icon="studio">FEAScript Studio</a>
+        <a class="nav-link-out nav-link-lab" href="https://lab.feascript.com/" data-icon="tris-lab">Tri's Lab by FEAScript</a>
+      </nav>
+    </header>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Mesh</th>
-            <th>Solver</th>
-            <th>Unknowns</th>
-            <th>Iterations</th>
-            <th>Solve time (ms)</th>
-            <th>ms per iteration</th>
-            <th>Max. error</th>
-          </tr>
-        </thead>
-        <tbody id="results"></tbody>
-      </table>
+    <main id="main">
+      <section class="section">
+        <div class="section-frame">
+          <div class="eyebrow label">
+            <p data-doc-bar>Development build</p>
+          </div>
 
-      <p class="muted">
-        Solve time is <code>result.info.solveTime</code>: from the start of <code>solve()</code> or
-        <code>solveAsync()</code> to the result, so it includes meshing and assembly, and for
-        <code>jacobi-gpu</code> also starting the worker, getting the GPU device and uploading the matrix. The
-        CPU solvers block the page while they run.
-      </p>
+          <div class="section-head doc-head">
+            <h1>WebGPU Jacobi, <span class="accent">timed.</span></h1>
+          </div>
 
-      <p>The code of each run:</p>
-      <pre><code>const model = new FEAScriptModel();
+          <div class="doc">
+            <div class="highlight-container">
+              <p>
+                This page solves one steady heat conduction problem on finer and finer meshes with three solvers
+                and compares them: <code>frontal</code> (direct, on the CPU), <code>jacobi</code> (on the CPU)
+                and <code>jacobi-gpu</code> (on the GPU through WebGPU, with wgblas). It loads the 0.5.0
+                development build, <span id="build" class="label">loading…</span>, which changes without
+                notice. GPU: <span id="gpu" class="label">checking…</span>.
+              </p>
+            </div>
+
+            <div id="no-webgpu" class="highlight-container" hidden style="margin-top: 1rem">
+              <p>
+                This browser does not provide WebGPU, so the page runs the two CPU solvers only. Chrome and Edge
+                have WebGPU on Windows, macOS and ChromeOS. Firefox does not turn it on by default on every
+                platform (Linux, for example); there it can be turned on with
+                <code>dom.webgpu.enabled</code> in <code>about:config</code>.
+              </p>
+            </div>
+
+            <div class="eyebrow label" id="problem" role="heading" aria-level="2">
+              <p>The problem</p>
+            </div>
+            <p>
+              The domain is the unit square, meshed with linear quadrilaterals, n elements per side. The bottom
+              edge is held at 100 and the other three edges at 0. The frontal solution is the reference for the
+              error of the two iterative solvers. Plain Jacobi needs about four times more iterations each time
+              n doubles, on the CPU and on the GPU alike.
+            </p>
+
+            <pre class="prettyprint">
+const model = new FEAScriptModel();
 model.setModelConfig("heatConduction", { solver: { method, maxIterations, tolerance } });
 model.setGeometry({ rectangle: [1, 1] });
 model.setMeshConfig({ elements: "quadrilaterals", elementOrder: "linear", divisions: [n, n] });
@@ -195,36 +247,195 @@ model.addBoundaryCondition("bottom", { type: "constantTemperature", temperature:
 model.addBoundaryCondition("right", { type: "constantTemperature", temperature: 0 });
 model.addBoundaryCondition("top", { type: "constantTemperature", temperature: 0 });
 model.addBoundaryCondition("left", { type: "constantTemperature", temperature: 0 });
-const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve();</code></pre>
+const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve();</pre
+            >
+
+            <div class="eyebrow label" id="results" role="heading" aria-level="2">
+              <p>Results</p>
+            </div>
+            <p>
+              Choose the meshes and press Run. The solve time is <code>result.info.solveTime</code>, from the
+              start of <code>solve()</code> or <code>solveAsync()</code> to the result. It includes meshing and
+              assembly, and for <code>jacobi-gpu</code> also starting the worker, getting the GPU device and
+              uploading the matrix. The CPU solvers block the page while they run.
+            </p>
+
+            <form class="timing-controls" id="controls" onsubmit="return false">
+              <span>n:</span>
+              <label><input type="checkbox" name="n" value="16" checked /> 16</label>
+              <label><input type="checkbox" name="n" value="32" checked /> 32</label>
+              <label><input type="checkbox" name="n" value="64" checked /> 64</label>
+              <label><input type="checkbox" name="n" value="128" /> 128</label>
+              <label>Tolerance <input id="tolerance" type="number" value="1e-8" step="any" /></label>
+              <label>Max. iterations <input id="maxIterations" type="number" value="200000" step="1000" /></label>
+              <span class="actions">
+                <button id="run" class="btn btn-solid btn-sm" type="button" disabled>Run</button>
+                <button id="copy" class="btn btn-outline btn-sm" type="button" disabled>Copy results</button>
+              </span>
+            </form>
+
+            <p id="status" class="timing-status"><span class="spinner"></span>Loading FEAScript…</p>
+
+            <div class="mesh-table-wrap">
+              <table class="mesh-table">
+                <thead>
+                  <tr>
+                    <th>Mesh</th>
+                    <th>Solver</th>
+                    <th class="num">Unknowns</th>
+                    <th class="num">Iterations</th>
+                    <th class="num">Solve time (ms)</th>
+                    <th class="num">ms per iteration</th>
+                    <th class="num">Max. error</th>
+                  </tr>
+                </thead>
+                <tbody id="results-body"></tbody>
+              </table>
+            </div>
+            <p>
+              "Copy results" copies the table as Markdown, with the browser and the GPU, to paste into a
+              message or a GitHub issue.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────── MAILING LIST AND GITHUB STAR ───────────── -->
+      <!-- ───────────── MAILING LIST AND GITHUB STAR ───────────── -->
+      <section id="maillist" class="section">
+        <div class="section-frame">
+          <div class="cta">
+            <div class="cta-main">
+            <p class="label text-faint">Stay in the loop</p>
+            <h2 data-reveal>Join the <span class="accent">mailing list.</span></h2>
+            <p class="lede">Receive new tutorials, project updates and news.</p>
+
+            <form
+              class="maillist-form"
+              action="https://feascript.us10.list-manage.com/subscribe/post?u=83b4dec50b84e136c2e82c6a4&amp;id=4aa4a60f27&amp;f_id=009362e3f0"
+              method="post"
+              id="mc-embedded-subscribe-form"
+              name="mc-embedded-subscribe-form"
+              target="_blank"
+            >
+              <label class="label" for="mce-EMAIL">Email address</label>
+              <div class="maillist-row">
+                <input type="email" name="EMAIL" id="mce-EMAIL" autocomplete="email" required value="" />
+                <input
+                  type="submit"
+                  name="subscribe"
+                  id="mc-embedded-subscribe"
+                  class="btn btn-solid"
+                  value="Subscribe"
+                />
+              </div>
+
+              <div class="maillist-honeypot" aria-hidden="true">
+                <input type="text" name="b_83b4dec50b84e136c2e82c6a4_4aa4a60f27" tabindex="-1" value="" />
+              </div>
+            </form>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <script>
-      if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
-    </script>
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-wordmark" href="../index.html">
+              <svg viewBox="14 79 242 242" aria-hidden="true">
+                <polygon points="17,254 190,82 253,317" fill="#d4aa00" />
+              </svg>
+              <span
+                >FEAScrip<svg class="wm-t" viewBox="0 0 30 115" fill="none" stroke="currentColor">
+                  <path stroke-width="5.9" d="M15 0V100A11.4 11.4 0 0 0 26.4 111.4H29.5" />
+                  <path stroke-width="5.4" d="M0.4 16.9H29.6" /></svg
+              ></span>
+            </a>
+            <p class="footer-tagline">
+              Finite element simulation in JavaScript, for the browser and Node.js.
+            </p>
+            <a class="footer-mail" data-icon="mail" href="mailto:info@feascript.com">info@feascript.com</a>
+            <div class="footer-social">
+              <a href="https://www.youtube.com/@FEAScript" data-icon="youtube" aria-label="YouTube" title="YouTube"></a>
+              <a href="https://www.linkedin.com/company/feascript/" data-icon="linkedin" aria-label="LinkedIn" title="LinkedIn"></a>
+              <a href="https://bsky.app/profile/feascript.com" data-icon="bluesky" aria-label="Bluesky" title="Bluesky"></a>
+            </div>
+          </div>
+          <nav class="footer-col" aria-label="Learn">
+            <h2>Learn</h2>
+            <ul>
+              <li><a href="../tutorials/index.html" data-icon="tutorials">Tutorials</a></li>
+              <li><a href="https://codepen.io/FEAScript" data-icon="codepen">CodePen</a></li>
+              <li><a href="https://hub.scribbler.live/portfolio/#!nikoscham/FEAScript-Scribbler-examples" data-icon="scribbler">Scribbler</a></li>
+              <li><a href="https://docs.feascript.com" data-icon="documentation">Documentation</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Build">
+            <h2>Build</h2>
+            <ul>
+              <li><a href="../studio.html" data-icon="studio">FEAScript Studio</a></li>
+              <li><a href="https://lab.feascript.com/" data-icon="tris-lab">Tri's Lab</a></li>
+              <li><a href="https://www.npmjs.com/package/feascript" data-icon="npm">npm package</a></li>
+              <li><a href="https://github.com/FEAScript/FEAScript-core" data-icon="github">GitHub</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Community">
+            <h2>Community</h2>
+            <ul>
+              <li><a href="https://blog.feascript.com/" data-icon="blog">Blog</a></li>
+              <li><a href="https://discord.gg/3DVjNcuW4f" data-icon="discord">Discord</a></li>
+              <li><a href="https://github.com/FEAScript/FEAScript-core/issues" data-icon="support">Support</a></li>
+              <li><a href="../sponsors.html" data-icon="sponsors">Sponsors</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>&#169; 2023–<span id="currentYear"></span> FEAScript &middot; <a href="../privacy.html">Privacy</a> &middot; <span data-icon="no-cookies">This site uses no cookies</span></span>
+          <span>Core: MIT license &middot; Website: CC BY 4.0</span>
+        </div>
+      </div>
+    </footer>
+    <script src="../feascript-website.js"></script>
     <script type="module">
-      import { FEAScriptModel, version } from "https://core.feascript.com/dev/0.5.0-rc/dist/feascript.esm.js";
+      import { FEAScriptModel } from "https://core.feascript.com/dev/0.5.0-rc/dist/feascript.esm.js";
 
       const $ = (id) => document.getElementById(id);
       const runButton = $("run");
       const copyButton = $("copy");
       const rows = []; // For "Copy results"
+      let buildText = "release/0.5.0-rc";
       let gpuText = "none";
+      const hasWebGPU = Boolean(navigator.gpu);
 
-      $("version").textContent = `version ${version}`;
+      // The commit of the build, from the list at core.feascript.com/dev/
+      try {
+        const list = await (await fetch("https://core.feascript.com/dev/")).text();
+        const commit = list.match(/release\/0\.5\.0-rc[\s\S]*?commit\/([0-9a-f]+)/)?.[1];
+        if (commit) buildText = `release/0.5.0-rc at ${commit}`;
+      } catch {}
+      $("build").textContent = buildText;
 
       // The GPU the browser gives, for the report
-      if (!navigator.gpu) {
-        $("gpu").textContent = gpuText = "WebGPU is not available in this browser";
+      if (!hasWebGPU) {
+        gpuText = "WebGPU not available";
+        $("no-webgpu").hidden = false;
       } else {
-        const adapter = await navigator.gpu.requestAdapter();
+        const adapter = await navigator.gpu.requestAdapter().catch(() => null);
         const info = adapter?.info ?? {};
         gpuText = adapter
           ? [info.vendor, info.architecture, info.description].filter(Boolean).join(", ") || "available"
           : "no adapter";
-        $("gpu").textContent = gpuText;
       }
+      $("gpu").textContent = gpuText;
 
-      $("status").textContent = "Ready. Choose the meshes and press Run.";
+      const setStatus = (text, busy = false) => {
+        $("status").innerHTML = busy ? '<span class="spinner"></span>' : "";
+        $("status").append(text);
+      };
+      setStatus("Ready. Choose the meshes and press Run.");
       runButton.disabled = false;
 
       function buildModel(n, method, maxIterations, tolerance) {
@@ -241,19 +452,21 @@ const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve(
 
       const format = (x, digits) => (x == null ? "–" : x.toFixed(digits));
 
-      function addRow(cells, error) {
+      // A row of the table; a note (an error, or a skipped solver) takes the place of the last four cells
+      function addRow(cells, note) {
         const tr = document.createElement("tr");
-        const shown = error ? [...cells.slice(0, 3), error] : cells;
+        const shown = note ? [...cells.slice(0, 3), note] : cells;
         shown.forEach((text, i) => {
           const td = document.createElement("td");
           td.textContent = text;
-          if (error && i === 3) {
+          if (i >= 2) td.className = "num";
+          if (note && i === 3) {
             td.colSpan = 4;
-            td.className = "error";
+            td.className = "note";
           }
           tr.append(td);
         });
-        $("results").append(tr);
+        $("results-body").append(tr);
         rows.push(shown);
       }
 
@@ -265,7 +478,7 @@ const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve(
         const tolerance = Number($("tolerance").value);
         const maxIterations = Number($("maxIterations").value);
         runButton.disabled = copyButton.disabled = true;
-        $("results").replaceChildren();
+        $("results-body").replaceChildren();
         rows.length = 0;
 
         for (const n of sizes) {
@@ -273,7 +486,11 @@ const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve(
           for (const method of ["frontal", "jacobi", "jacobi-gpu"]) {
             const mesh = `${n} × ${n}`;
             const unknowns = String((n + 1) * (n + 1));
-            $("status").textContent = `Solving ${mesh} with ${method}…`;
+            if (method === "jacobi-gpu" && !hasWebGPU) {
+              addRow([mesh, method, unknowns], "Skipped: this browser does not provide WebGPU");
+              continue;
+            }
+            setStatus(`Solving ${mesh} with ${method}…`, true);
             await nextFrame();
             try {
               const model = buildModel(n, method, maxIterations, tolerance);
@@ -301,7 +518,7 @@ const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve(
           }
         }
 
-        $("status").textContent = "Done.";
+        setStatus("Done.");
         runButton.disabled = copyButton.disabled = false;
       });
 
@@ -309,7 +526,7 @@ const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve(
       copyButton.addEventListener("click", async () => {
         const head = ["Mesh", "Solver", "Unknowns", "Iterations", "Solve time (ms)", "ms per iteration", "Max. error"];
         const lines = [
-          `FEAScript ${version} (core.feascript.com/dev/0.5.0-rc), ${navigator.userAgent}`,
+          `FEAScript 0.5.0 development build (${buildText}), ${navigator.userAgent}`,
           `GPU: ${gpuText}`,
           "",
           `| ${head.join(" | ")} |`,
@@ -323,3 +540,4 @@ const result = method === "jacobi-gpu" ? await model.solveAsync() : model.solve(
     </script>
   </body>
 </html>
+

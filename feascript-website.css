@@ -1775,6 +1775,7 @@ h2 .accent {
   z-index: 1;
   display: flex;
   align-items: center;
+  gap: 0.4rem;
 }
 
 .qs-toggle {

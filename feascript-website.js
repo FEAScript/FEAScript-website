@@ -264,6 +264,7 @@
       r: document.getElementById("qs-r-out"),
     };
     const meshButton = document.getElementById("qs-mesh");
+    const contoursButton = document.getElementById("qs-contours");
     const hole = { x: 2, y: 1, r: Number(inputs.r.value) }; // Where the hole is now: it moves with the pointer
     const WALL = 0.1; // The least fin left around the hole, in m
     // The code of the Browser and Node.js tabs, as written in the page: the values are written into it at each change
@@ -274,6 +275,7 @@
     let solution = null; // The latest result from the worker: field, mesh edges and the values it was solved for
     const sent = []; // The values of each solve sent to the worker, in order, so the labels match the field they sit on
     let showMesh = false;
+    let showContours = true;
     let busy = false;
     let pending = false;
     let moving = false; // A slider or the hole is moving: draw a coarser field, which Plotly draws in about half the time
@@ -459,7 +461,8 @@
           z: rows,
           connectgaps: false,
           hoverongaps: false,
-          line: { smoothing: 0.85 },
+          // Hidden contours have no width: with heatmap coloring Plotly ignores contours.showlines
+          line: { smoothing: 0.85, width: showContours ? 0.5 : 0 },
           contours: { coloring: "heatmap", showlabels: false },
           colorbar: { title: { text: "T (°C)", side: "right" }, thickness: 14 },
           name: "Temperature",
@@ -621,6 +624,15 @@
             else failed(new Error(data.message));
           };
           worker.postMessage({ type: "init", coreUrl: "https://core.feascript.com/dist/feascript.esm.js" });
+        });
+        contoursButton.disabled = false;
+        contoursButton.addEventListener("click", () => {
+          showContours = !showContours;
+          contoursButton.setAttribute("aria-pressed", String(showContours));
+          contoursButton.textContent = showContours ? "Hide contours" : "Show contours";
+          // Draw the plot anew: Plotly 2.35 throws when react changes the contour lines of an existing plot
+          window.Plotly.purge(plotDiv);
+          render();
         });
         meshButton.disabled = false;
         meshButton.addEventListener("click", () => {

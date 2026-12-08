@@ -2342,6 +2342,33 @@ html[data-theme="dark"] .case-study-logo .logo-dark {
   display: block;
 }
 
+/* In the small use case cards the logo takes the place of the label above the title */
+.tutorial .case-study-logo {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.45rem;
+  height: 30px;
+  margin-bottom: 0.4rem;
+}
+
+.tutorial .case-study-logo img {
+  height: 30px;
+}
+
+/* kidvo's mark is pixel art; its name is written beside it, as in kidvo's own header */
+.tutorial .case-study-logo-kidvo img {
+  height: 22px;
+  image-rendering: pixelated;
+}
+
+.case-study-logo-kidvo span {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
 .case-study h3 {
   margin-top: 1.5rem;
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -2387,7 +2414,7 @@ html[data-theme="dark"] .case-study-logo .logo-dark {
   }
 }
 
-/* Showcase cards (home page): case-study card with a screenshot beside the text (OpenCAD, Studio) */
+/* Showcase cards (home page): case-study card with a screenshot beside the text (Studio) */
 .showcase-shot {
   margin: 0;
   align-self: center;
@@ -2402,19 +2429,9 @@ html[data-theme="dark"] .case-study-logo .logo-dark {
   background: var(--bg-sunken);
 }
 
-.showcase-shot figcaption {
-  margin-top: 0.5rem;
-}
-
 @media (min-width: 900px) {
   .showcase {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  }
-
-  /* A narrower picture column, so a detailed screenshot does not outweigh the text */
-  .showcase-compact {
-    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-    align-items: center;
   }
 }
 

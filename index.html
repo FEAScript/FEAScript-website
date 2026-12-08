@@ -982,38 +982,46 @@ console.log(`Temperature from ${Math.min(...temperatures).toFixed(1)} to ${Math.
             <h2 data-reveal>FEAScript <span class="accent">use cases.</span></h2>
           </div>
 
-          <div class="grid">
-            <article class="cell cell-pad case-study showcase showcase-compact" data-reveal>
-              <div class="case-study-main">
-                <div class="case-study-head">
-                  <a href="https://hassaanmaqsood.github.io/opencad/" class="case-study-logo">
-                    <img class="logo-light" src="assets/opencad-logo.svg" alt="OpenCAD" />
-                    <img class="logo-dark" src="assets/opencad-logo-dark.svg" alt="OpenCAD" />
-                  </a>
-                </div>
+          <div class="grid grid-2">
+            <article class="cell tutorial" data-physics="heat" data-reveal>
+              <img
+                class="tutorial-img"
+                src="assets/opencad-feascript-thermal-demo.png"
+                alt="OpenCAD and FEAScript demo: a cooling plate with a bore, colored by the temperature field FEAScript computed"
+                loading="lazy"
+              />
+              <div class="tutorial-body">
+                <p class="fig-label">OpenCAD</p>
                 <h3>CAD to FEM thermal loop</h3>
-                <p class="desc">
-                  OpenCAD is a CAD kernel that runs in the browser. In this demo, a part sketched in OpenCAD goes
-                  straight to FEAScript, which meshes it and solves steady heat conduction. The curve names in the
-                  sketch become the boundary names, and the temperatures go back to OpenCAD to color the 3D part.
+                <p>
+                  A part sketched in OpenCAD, a CAD kernel in the browser, goes straight to FEAScript, which meshes
+                  it and solves steady heat conduction. The temperatures go back to OpenCAD to color the 3D part.
                 </p>
-                <div class="case-study-actions">
-                  <a class="btn btn-solid btn-sm" href="https://hassaanmaqsood.github.io/opencad/feascript-demo"
-                    >Open the live demo <span aria-hidden="true">&rarr;</span></a
-                  >
-                  <a class="btn btn-outline btn-sm" href="https://hassaanmaqsood.github.io/opencad/">Visit OpenCAD</a>
+                <div class="badges">
+                  <a class="badge" href="https://hassaanmaqsood.github.io/opencad/feascript-demo">Live demo</a>
+                  <a class="badge" href="https://hassaanmaqsood.github.io/opencad/">OpenCAD</a>
                 </div>
               </div>
-              <figure class="showcase-shot">
-                <img
-                  src="assets/opencad-feascript-thermal-demo.png"
-                  alt="OpenCAD and FEAScript demo: a cooling plate with a bore, colored by the temperature field FEAScript computed"
-                  width="1280"
-                  height="914"
-                  loading="lazy"
-                />
-                <figcaption class="label text-faint">The OpenCAD × FEAScript live demo.</figcaption>
-              </figure>
+            </article>
+
+            <article class="cell tutorial" data-physics="heat" data-reveal>
+              <img
+                class="tutorial-img"
+                src="assets/kidvo-heat-scan-maze.png"
+                alt="Heat Scan Maze: the heat scan lights up the way from the probe to the hot plate, dead ends stay dark"
+                loading="lazy"
+              />
+              <div class="tutorial-body">
+                <p class="fig-label">kidvo</p>
+                <h3>Heat Scan Maze</h3>
+                <p>
+                  A browser game for children aged 7 to 13. FEAScript's lite build, bundled in the game, solves
+                  steady heat conduction through the maze: the way to the hot plate lights up, dead ends stay dark.
+                </p>
+                <div class="badges">
+                  <a class="badge" href="https://kidvo.eu/#heat-scan-maze">Play the game</a>
+                </div>
+              </div>
             </article>
           </div>
 

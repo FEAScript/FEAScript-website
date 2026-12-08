@@ -2270,6 +2270,24 @@ h2 .accent {
   height: 20px;
 }
 
+/* Two columns from tablet width; names run down the first column, then the second */
+@media (min-width: 640px) {
+  .contributor-list {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .contributor-list li {
+    break-inside: avoid;
+  }
+}
+
+/* Padding, not margin: a column break drops the margin of the first item, so the columns would not line up */
+.doc ul.contributor-list li {
+  margin-top: 0;
+  padding-top: 0.25rem;
+}
+
 .logo-row {
   display: flex;
   align-items: center;

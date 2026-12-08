@@ -2347,8 +2347,8 @@ html[data-theme="dark"] .case-study-logo .logo-dark {
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
-  gap: 0.45rem;
-  height: 30px;
+  gap: 0.4rem;
+  height: 32px;
   margin-bottom: 0.4rem;
 }
 
@@ -2358,13 +2358,13 @@ html[data-theme="dark"] .case-study-logo .logo-dark {
 
 /* kidvo's mark is pixel art; its name is written beside it, as in kidvo's own header */
 .tutorial .case-study-logo-kidvo img {
-  height: 22px;
+  height: 32px;
   image-rendering: pixelated;
 }
 
 .case-study-logo-kidvo span {
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--ink-strong);
 }

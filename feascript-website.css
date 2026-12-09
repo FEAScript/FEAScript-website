@@ -1455,6 +1455,18 @@ h2 .accent {
   margin-top: 1.5rem;
 }
 
+/* A card's closing button (or row of buttons) sits at the bottom, so the buttons of cards in one row line up.
+   The element above keeps the 1.5rem gap. */
+.cell-pad > .btn:last-child,
+.cell-pad > .case-study-actions:last-child {
+  margin-top: auto;
+}
+
+.cell-pad > :has(+ .btn:last-child),
+.cell-pad > :has(+ .case-study-actions:last-child) {
+  margin-bottom: 1.5rem;
+}
+
 @media (min-width: 768px) {
   .cell-pad {
     padding: 2rem;
@@ -2362,7 +2374,8 @@ html[data-theme="dark"] .case-study-logo .logo-dark {
 
 }
 
-/* Indented like the card text, since the section frame has no padding of its own */
+/* A one-line note under a card grid (home page showcase, Studio plans), indented like the card text, since the
+   section frame has no padding of its own */
 .verify-note {
   margin: 0;
   padding: 1rem 1.5rem 0;
@@ -3489,6 +3502,25 @@ html[data-theme="dark"] .nf-tri .tri-feet {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg-sunken);
+}
+
+/* On the Studio page a slide fits the window: the screenshot is capped so that it, its caption and the arrows
+   are seen together (the fixed nav, a caption of up to three lines and the arrows take about 22rem), and the
+   slide is centered */
+.shots:not(.shots-compact) .shots-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shots:not(.shots-compact) .shots-slide img {
+  width: auto;
+  max-width: 100%;
+  max-height: max(20rem, calc(100svh - 22rem));
+}
+
+.shots:not(.shots-compact) .shots-slide figcaption {
+  width: min(44rem, 100%);
 }
 
 /* The caption of a slide: label, title and text, as in the other cells of the site */

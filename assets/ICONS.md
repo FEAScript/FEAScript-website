@@ -108,11 +108,13 @@ These are not topics.
 | `icon-tutorials.svg`     | The tutorials                  | Footer                  |
 | `icon-blog.svg`          | The blog                       | Footer                  |
 | `icon-sponsors.svg`      | The Sponsors page              | Footer                  |
-| `icon-support.svg`       | Support                        | Footer                  |
+| `icon-contribute.svg`    | Contributing to FEAScript      | Footer                  |
+| `icon-verification.svg`  | The verification results       | Footer                  |
+| `icon-support.svg`       | Report an issue                | Footer                  |
 | `icon-mail.svg`          | Email, info@feascript.com      | Footer                  |
 | `icon-no-cookies.svg`    | The site sets no cookies       | Footer, bottom line     |
 | `icon-github.svg`        | GitHub                         | Footer                  |
-| `icon-npm.svg`           | The npm package                | Footer                  |
+| `icon-npm.svg`           | The npm package                | Not used at present     |
 | `icon-codepen.svg`       | CodePen                        | Footer                  |
 | `icon-scribbler.svg`     | Scribbler                      | Footer                  |
 | `icon-discord.svg`       | Discord                        | Footer                  |

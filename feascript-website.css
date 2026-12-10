@@ -760,16 +760,33 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   color: var(--ink-strong);
 }
 
-@media (min-width: 1280px) {
-  .nav-links {
-    display: flex;
-  }
-
+/* The bar fills up with the window: first the buttons, then the links to other pages, then the in-page links.
+   The burger menu keeps all the links until they are all on the bar. */
+@media (min-width: 640px) {
   .nav-cta,
   .nav-github {
     display: flex;
   }
+}
 
+@media (min-width: 900px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+@media (max-width: 1279.98px) {
+  .nav-links .nav-link:not(.nav-link-out) {
+    display: none;
+  }
+
+  .nav-link:not(.nav-link-out) + .nav-link-out {
+    padding-left: 0.5rem;
+    border-left: 0;
+  }
+}
+
+@media (min-width: 1280px) {
   .nav-burger,
   .mobile-nav.open {
     display: none;

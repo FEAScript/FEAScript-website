@@ -240,9 +240,10 @@
                 <p class="tri-tip-label label">Tri's tip <a class="tri-tip-who" href="https://lab.feascript.com/#tri">Who is Tri?</a></p>
                 <p>
                   The time shown covers the whole <code>model.solve()</code>: mesh generation,
-                  assembly and the linear solve. For the split, open the console: FEAScript logs
-                  <code>systemSolving</code> (the linear solve only) and
-                  <code>totalSolvingTime</code>. Run each case twice; the first run includes JIT
+                  assembly and the linear solve. FEAScript reports the same total in
+                  <code>result.info.solveTime</code>. For the linear solve alone, call
+                  <code>logSystem("debug")</code> first: the console then shows its time. Run each case
+                  twice; the first run includes JIT
                   warm-up. The frontal solver never forms the global matrix, so its memory grows
                   with the front width, not the matrix size.
                   Docs: <a href="https://docs.feascript.com/fundamentals/solvers">Solvers</a>.

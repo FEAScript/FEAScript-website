@@ -1,7 +1,7 @@
 # NOTICE
 
 FEAScript website
-Copyright (c) 2023-2026 FEAScript
+Copyright (c) 2023-2027 FEAScript
 
 The FEAScript website and its tutorials use the following third-party software. The fonts are included in this repository; the libraries are loaded at runtime and not included.
 

@@ -3594,6 +3594,7 @@ html[data-theme="dark"] .nf-tri .tri-feet {
 
 .shots-arrow {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 2.25rem;
@@ -3666,6 +3667,22 @@ html[data-theme="dark"] .nf-tri .tri-feet {
 
   .shots-dot::before {
     transition: none;
+  }
+}
+
+/* Nine dots and the arrows fit a phone */
+@media (max-width: 480px) {
+  .shots-nav {
+    gap: 0.5rem;
+  }
+
+  .shots-dots {
+    gap: 0;
+    min-width: 0;
+  }
+
+  .shots-dot {
+    flex: 0 1 1.75rem;
   }
 }
 

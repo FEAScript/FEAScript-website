@@ -237,10 +237,10 @@
 
           <div class="shots" data-carousel aria-roledescription="carousel" aria-label="FEAScript Studio screenshots">
             <div class="shots-track" tabindex="0">
-              <figure class="shots-slide" data-label="Project" aria-roledescription="slide" aria-label="1 of 7">
+              <figure class="shots-slide" data-label="Project" aria-roledescription="slide" aria-label="1 of 9">
                 <img
                   src="assets/feascript-studio-canvas.png"
-                  alt="Blocks of a project: a fin mesh wired into two fin analyses and a cooling fin app, beside a lid-driven cavity and a cantilever beam with their own meshes"
+                  alt="Blocks of a project: a fin mesh wired into two fin analyses, an app and a comparison, and a drawn plate wired through its mesh and analysis into a sweep over the radius of its channels"
                   width="1600"
                   height="956"
                 />
@@ -248,12 +248,12 @@
                   <p class="fig-label">Project</p>
                   <h3>Blocks, wired in order</h3>
                   <p>
-                    A mesh, an analysis for each problem and an app are blocks, wired in the order of the work. One mesh
-                    can feed several analyses. Parameters, sweeps and coupled analyses are planned.
+                    A geometry, a mesh, an analysis for each problem and an app are blocks, wired in the order of the
+                    work. One mesh can feed several analyses. Coupled analyses are planned.
                   </p>
                 </figcaption>
               </figure>
-              <figure class="shots-slide" data-label="Analysis" aria-roledescription="slide" aria-label="2 of 7">
+              <figure class="shots-slide" data-label="Analysis" aria-roledescription="slide" aria-label="2 of 9">
                 <img
                   src="assets/feascript-studio-model.png"
                   alt="Analysis editor with the model tree, the settings of a convection condition and the mesh with the top boundary marked"
@@ -270,7 +270,7 @@
                   </p>
                 </figcaption>
               </figure>
-              <figure class="shots-slide" data-label="Physics" aria-roledescription="slide" aria-label="3 of 7">
+              <figure class="shots-slide" data-label="Physics" aria-roledescription="slide" aria-label="3 of 9">
                 <img
                   src="assets/feascript-studio-physics.png"
                   alt="Physics menu of the Studio ribbon, with the planned physics shown with the FEAScript release that brings them"
@@ -287,25 +287,41 @@
                   </p>
                 </figcaption>
               </figure>
-              <figure class="shots-slide" data-label="Meshing" aria-roledescription="slide" aria-label="4 of 7">
+              <figure class="shots-slide" data-label="Geometry" aria-roledescription="slide" aria-label="4 of 9">
+                <img
+                  src="assets/feascript-studio-geometry.png"
+                  alt="Geometry editor with a plate, a circle repeated in an array of eight channels and cut away, and the settings of the array"
+                  width="1600"
+                  height="956"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <p class="fig-label">Geometry</p>
+                  <h3>Draw it, or bring a DXF</h3>
+                  <p>
+                    Combine rectangles, circles, ellipses and polygons, then move, rotate, mirror, repeat or round them.
+                    Every step stays editable. Drawings from CAD come in as DXF files, holes included.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure class="shots-slide" data-label="Meshing" aria-roledescription="slide" aria-label="5 of 9">
                 <img
                   src="assets/feascript-studio-mesh.png"
-                  alt="Mesh editor with a fin meshed with unstructured triangles, its domain, elements and named boundaries"
+                  alt="Mesh editor with a drawn plate with eight channels meshed with triangles, its elements and named boundaries"
                   width="1600"
                   height="956"
                   loading="lazy"
                 />
                 <figcaption>
                   <p class="fig-label">Meshing</p>
-                  <h3>Structured, unstructured or Gmsh</h3>
+                  <h3>Structured, unstructured or imported</h3>
                   <p>
-                    Generate structured quadrilaterals or unstructured triangles, or import a Gmsh <code>.msh</code> file.
-                    The mesh editor shows the mesh, its size and its named boundaries. Sketches and multi-block meshes are
-                    planned.
+                    Generate quadrilaterals or triangles, smaller where they are needed, or import a mesh from Gmsh,
+                    Abaqus, CalculiX or VTK. The mesh editor shows the mesh, its size and its named boundaries.
                   </p>
                 </figcaption>
               </figure>
-              <figure class="shots-slide" data-label="Results" aria-roledescription="slide" aria-label="5 of 7">
+              <figure class="shots-slide" data-label="Results" aria-roledescription="slide" aria-label="6 of 9">
                 <img
                   src="assets/feascript-studio-results.png"
                   alt="Temperature field of a fin with contour lines, and the temperature along a line drawn across it"
@@ -317,12 +333,29 @@
                   <p class="fig-label">Results</p>
                   <h3>Plots, profiles and export</h3>
                   <p>
-                    Plot fields with contour lines, read a result along a line as a chart or CSV, and export VTU for
-                    ParaView. A run log lists what each solve did.
+                    Plot fields with contour lines, read a result along a line as a chart or CSV, and export a report,
+                    or VTU for ParaView. A run log lists what each solve did.
                   </p>
                 </figcaption>
               </figure>
-              <figure class="shots-slide" data-label="App and code" aria-roledescription="slide" aria-label="6 of 7">
+              <figure class="shots-slide" data-label="Sweep" aria-roledescription="slide" aria-label="7 of 9">
+                <img
+                  src="assets/feascript-studio-sweep.png"
+                  alt="Sweep over the radius of the cooling channels, with a chart and a table of the temperature at the top edge and the plot of the last result"
+                  width="1600"
+                  height="956"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <p class="fig-label">Sweep</p>
+                  <h3>One model, many runs</h3>
+                  <p>
+                    Give a value a name, use it in any field and solve over a range of it. Set a limit, and see which
+                    runs keep it. Compare puts the results of several analyses side by side.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure class="shots-slide" data-label="App and code" aria-roledescription="slide" aria-label="8 of 9">
                 <img
                   src="assets/feascript-studio-app.png"
                   alt="Cooling fin calculator built in Studio, with sliders for the inputs, the coldest temperature and a temperature plot"
@@ -339,7 +372,7 @@
                   </p>
                 </figcaption>
               </figure>
-              <figure class="shots-slide" data-label="Materials" aria-roledescription="slide" aria-label="7 of 7">
+              <figure class="shots-slide" data-label="Materials" aria-roledescription="slide" aria-label="9 of 9">
                 <img
                   src="assets/feascript-studio-materials.png"
                   alt="Materials browser with a search for bronze, the list of matches and the properties and source of phosphor bronze"
@@ -381,8 +414,8 @@
             <article class="cell cell-pad" data-reveal>
               <h3>Set up</h3>
               <p class="desc">
-                Add a mesh and an analysis for each problem, set the mesh in the mesh editor and the physics, boundary
-                conditions and solver in the analysis editor, or start from an example.
+                Draw the geometry or import it, set the mesh in the mesh editor and the physics, boundary conditions and
+                solver in the analysis editor, or start from an example.
               </p>
             </article>
             <article class="cell cell-pad" data-reveal>

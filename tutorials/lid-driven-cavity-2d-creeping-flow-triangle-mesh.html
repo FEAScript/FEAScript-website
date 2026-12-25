@@ -293,7 +293,7 @@
             </div>
             <p>
               Below is the mesh that the settings above generate: 128 quadratic triangles with 281 nodes (with
-              FEAScript 0.4.0), all with angles of at least 30 degrees. It has about as many nodes as the
+              FEAScript 0.5.0), all with angles of at least 30 degrees. It has about as many nodes as the
               12 × 6 quadrilaterals of the basic tutorial (325).
             </p>
 
@@ -309,23 +309,6 @@
               </p>
             </div>
 
-            <aside class="tri-tip" aria-label="Tip from Tri">
-              <img class="tri-tip-avatar" src="../assets/tri-tip.svg" alt="" width="56" height="56" />
-              <div>
-                <p class="tri-tip-label label">
-                  Tri's tip <a class="tri-tip-who" href="https://lab.feascript.com/#tri">Who is Tri?</a>
-                </p>
-                <p>
-                  Look at the corners of the mesh before you trust a flow result. With <code>size: 0.35</code>,
-                  the generator puts one triangle in each corner of the cavity with two sides on the walls, and
-                  all of its velocity nodes but one are then fixed by the boundary conditions. Such a triangle
-                  cannot carry the flow: the strongest return flow, about \(u = -0.32\) near the middle of the
-                  cavity, moves into a lid corner and grows to \(-0.35\). Sizes 0.5, 0.4 and 0.2 give no such
-                  triangles; if your geometry has them, change <code>size</code> until they are gone.
-                </p>
-              </div>
-            </aside>
-
             <div class="eyebrow label" id="results" role="heading" aria-level="2">
               <p><a name="Results"></a>Results</p>
             </div>
@@ -334,7 +317,7 @@
               \sqrt{u^2+v^2}\), horizontal velocity component \(u\), and vertical velocity component \(v\),
               generated in real time with FEAScript. They match the
               <a href="lid-driven-cavity-2d-creeping-flow.html#results">quadrilateral results</a>: the
-              strongest return flow is \(u = -0.322\) here and \(-0.325\) on the quadrilaterals, a difference of
+              strongest return flow is \(u = -0.322\) here and \(-0.324\) on the quadrilaterals, a difference of
               1%.
             </p>
 

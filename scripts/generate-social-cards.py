@@ -1,3 +1,10 @@
+# ════════════════════════════════════════════════════════════════
+#  FEAScript Website
+#  Finite Element Simulation in JavaScript
+#  https://feascript.com
+#  CC BY 4.0 License © 2023–2027 FEAScript
+# ════════════════════════════════════════════════════════════════
+
 """Generate the 1200 x 630 preview cards that LinkedIn, Bluesky and other sites show when a page is shared.
 
 Each card has the FEAScript wordmark, a mono eyebrow, the page title (from its <title>) and a picture of the page:

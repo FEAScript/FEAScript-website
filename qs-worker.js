@@ -1,3 +1,12 @@
+/**
+ * ════════════════════════════════════════════════════════════════
+ *  FEAScript Website
+ *  Finite Element Simulation in JavaScript
+ *  https://feascript.com
+ *  CC BY 4.0 License © 2023–2027 FEAScript
+ * ════════════════════════════════════════════════════════════════
+ */
+
 // Live result of the home page example, worked out off the main thread so the sliders and the hole drag stay smooth.
 // For each request the worker meshes the fin (again only when the hole has moved or changed size), solves the model,
 // and samples the temperature on the plot grid; the page draws it with one Plotly.react.

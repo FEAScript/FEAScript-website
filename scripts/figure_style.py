@@ -1,3 +1,10 @@
+# ════════════════════════════════════════════════════════════════
+#  FEAScript Documentation
+#  Finite Element Simulation in JavaScript
+#  https://docs.feascript.com
+#  CC BY 4.0 License © 2024–2027 FEAScript
+# ════════════════════════════════════════════════════════════════
+
 """Shared drawing helpers of the FEAScript figures (documentation and website tutorials).
 
 The same file is in FEAScript-documentation/scripts and FEAScript-website/scripts; keep the two copies identical.

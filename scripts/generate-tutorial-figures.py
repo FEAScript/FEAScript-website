@@ -1,3 +1,10 @@
+# ════════════════════════════════════════════════════════════════
+#  FEAScript Website
+#  Finite Element Simulation in JavaScript
+#  https://feascript.com
+#  CC BY 4.0 License © 2023–2027 FEAScript
+# ════════════════════════════════════════════════════════════════
+
 """Generate the schematics and mesh figures of the tutorials.
 
 The figures use the shared style of the FEAScript figures (scripts/figure_style.py, the same file as in

@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+# ════════════════════════════════════════════════════════════════
+#  FEAScript Website
+#  Finite Element Simulation in JavaScript
+#  https://feascript.com
+#  CC BY 4.0 License © 2023–2027 FEAScript
+# ════════════════════════════════════════════════════════════════
+
 """Set <lastmod> in sitemap.xml from each page's last git change.
 
 A page with uncommitted (staged or unstaged) changes gets today's date, so
